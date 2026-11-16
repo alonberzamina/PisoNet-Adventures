@@ -1,0 +1,27 @@
+MANDATORY BLOCK FOR ALL FUTURE SUROY INSTALLERS
+
+At the top of the installer, BEFORE any mutation:
+
+$guardLib=Join-Path $Target 'tools\dula_protection\DULA_GUARD_LIB.ps1'
+if(!(Test-Path -LiteralPath $guardLib)){
+  throw 'Dula protection is not installed. Refusing Suroy mutation.'
+}
+. $guardLib
+Assert-DulaBaseline $Target
+$dulaBefore=Get-DulaProtectedSnapshot $Target
+
+Before writing staged target paths:
+Assert-NoProtectedTargetPath $Target @(
+  $file1,
+  $file2
+)
+
+AFTER all intended Suroy writes, BEFORE declaring success:
+
+Assert-DulaSnapshotUnchanged $Target $dulaBefore
+Assert-DulaBaseline $Target
+
+RULE:
+Never catch and ignore a DULA PROTECTION FAILURE.
+Never auto-refresh or rewrite the Dula baseline from a Suroy installer.
+Only the game director may authorize re-baselining.

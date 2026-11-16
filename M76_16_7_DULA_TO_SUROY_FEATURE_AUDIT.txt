@@ -1,0 +1,38 @@
+PISONET ADVENTURES — M76.16.7 DULA → SUROY REQUIRED FEATURE AUDIT
+
+Canonical source: frozen Dula Court/HUD.
+
+COPY / REWIRE NOW
+- Dula fixed turn/action orb track -> Suroy TURN + MOVE + ATTACK slots.
+- Dula compact center status geometry -> Suroy objective status/action.
+- Dula Nanai restraint -> routine successful MOVE is silent.
+- Dula left/right status framing -> already rewired to PARTY / GABA.
+- Dula Court Settings slot -> retained.
+- Dula Battle Tray/coin carousel -> retained.
+- Dula action-ring geometry -> retained.
+
+ALREADY COPIED / KEEP FROZEN
+- exact court/camera presentation
+- movement presentation timing
+- movement legality / Being MOVE values
+- attack selection/range gate
+- summon presentation lifecycle
+- Nanai presentation layer
+
+SUROY-SPECIFIC REWIRE (DO NOT COPY PVP SEMANTICS)
+- objective status/action
+- PARTY / GABA ownership
+- Story persistence and objectives
+- PvE/GABA phase transition
+
+NOT APPLICABLE IN SUROY STORY HUD
+- Dula competitive timer
+- Dula MAYA/DIEGO turn label
+- Dula day/night turn medallion as match status
+- Dula pause chip in center strip
+- Dula camera-lock icon in center strip (camera setting remains in Settings)
+
+NANAI POLICY
+Nanai is for significant information: invalid actions, blocked/status effects,
+important skill outcomes, objective/wave events, defeats, persistence failures,
+and Story events. Routine successful movement is silent.

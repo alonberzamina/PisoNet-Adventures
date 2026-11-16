@@ -1,0 +1,37 @@
+{
+  "milestone": "ANIMATION-M13.2A",
+  "scope": "Maya/right-facing upper-body Idle + Alert + Move artwork rebuild",
+  "canonical_reference": "assets/beings/manananggal_upper.png",
+  "artwork_policy": "Each pose is a separately authored complete transparent PNG. No cut-and-splice, no puppet assembly, no sprite-sheet cropping.",
+  "direction": "right",
+  "states": [
+    "idle_1",
+    "idle_2",
+    "idle_3",
+    "alert",
+    "move_1",
+    "move_2",
+    "move_3"
+  ],
+  "semantic_intent": {
+    "idle_1": "neutral hover",
+    "idle_2": "wing rise",
+    "idle_3": "wing settle",
+    "alert": "ready posture",
+    "move_1": "upstroke",
+    "move_2": "forward glide",
+    "move_3": "downstroke"
+  },
+  "canvas": "512x512 RGBA PNG",
+  "gameplay_changes": false,
+  "left_facing_status": "unchanged in M13.2A; rebuilt separately in M13.2B",
+  "sha256": {
+    "manananggal_right_idle_1.png": "65dbf767b71907df8829620418790483fcd7e3b44ccfec1b3f5d0889c86b3bc1",
+    "manananggal_right_idle_2.png": "bb89e11f8fc454dc7107512c042886cc8cf01cf9aae8beef49e122944b23d052",
+    "manananggal_right_idle_3.png": "d01224d5c791b944b2984ebf4d01cf82fd270780338495957dcec1775c2e0738",
+    "manananggal_right_alert.png": "2ee755b6520c58748cd049635a806cf646d482270954bc3a8375d152d280ac8d",
+    "manananggal_right_move_1.png": "a59eec319df1b8fb8c1001e3bad632f3d8791a7608fd4cbd8fb5df24dfbd6d78",
+    "manananggal_right_move_2.png": "5bafd69ceea0b92b4218aafa57902e7e23daed4e5a97ef030e47fd5f5ffd0573",
+    "manananggal_right_move_3.png": "405a04ab2246c4aba2ab6e36acc26a503db4128a6e9e7d5d3a372b173e11ff13"
+  }
+}

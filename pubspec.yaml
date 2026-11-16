@@ -1,0 +1,69 @@
+name: pisonet_adventures
+description: PisoNet Adventures - Dula Zero tactical mythology prototype.
+publish_to: 'none'
+version: 2.43.0+2430
+environment:
+  sdk: '>=3.13.0 <4.0.0'
+
+dependencies:
+  audioplayers: ^6.5.1
+  flutter:
+    sdk: flutter
+  shared_preferences: ^2.5.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  fonts:
+    - family: NotoSansTagalog
+      fonts:
+        - asset: assets/fonts/NotoSansTagalog-Regular.ttf
+    - family: Cinzel
+      fonts:
+        - asset: assets/fonts/Cinzel.ttf
+  assets:
+    - assets/beings/aswang_kalmot_supplemental/
+    - assets/beings/tikbalang_production_atlas/
+    - assets/beings/kapre_production_atlas/
+    - assets/courts/
+    - assets/ui/mockup_graphics/suroy_map/
+    - assets/fonts/
+    - assets/audio/siquijor_battle_theme.mp3
+    - assets/audio/Dula_ta_Suroy_ta_opening.mp3
+    - assets/audio/sfx/
+    - assets/forest/
+    - assets/biomes/village/
+    - assets/biomes/clearing/
+    - assets/biomes/coast/
+    - assets/biomes/water/
+    - assets/biomes/siquijor/village/
+    - assets/biomes/siquijor/forest/
+    - assets/biomes/siquijor/clearing/
+    - assets/biomes/siquijor/coast/
+    - assets/biomes/siquijor/water/
+    - assets/coins/
+    - assets/beings/
+    - assets/beings/bakunawa/
+    - assets/beings/kaptan/
+    - assets/beings/aswang_atlas/
+    - assets/beings/balat_kayo/
+    - assets/beings/duwende_atlas/
+    - assets/beings/sirena_atlas/
+    - assets/beings/manananggal_production_atlas/
+    - assets/beings/manananggal_production_fx/
+    - assets/ui/gauntlets/
+    - assets/ui/summoning_devices/
+    - assets/ui/mockup_graphics/
+    - assets/ui/mockup_graphics/suroy_k70_nanai_closeup.png
+    - assets/ui/mockup_graphics/suroy_k70_boy_closeup.png
+    - assets/ui/mockup_graphics/suroy_k69_balete_coin_discovery/
+    - assets/ui/mockup_graphics/account/
+    - assets/ui/mockup_graphics/dula_routes/
+    - assets/ui/mockup_graphics/dula_ai/
+    - assets/ui/mockup_graphics/home/
+    - assets/ui/mockup_graphics/play/
+    - assets/tutorial/nanai/
+  uses-material-design: true

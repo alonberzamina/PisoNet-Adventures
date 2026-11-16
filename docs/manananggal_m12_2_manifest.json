@@ -1,0 +1,44 @@
+{
+  "milestone": "ANIMATION-M12.2",
+  "source_policy": "pixel-derived from canonical M12.1 assets; no redesign/repaint",
+  "upper_source_sha256": "1ba8a50ec551d839e7844f3d312c281b6a0e5c2f2e0da3a752982c7f45db1ce9",
+  "lower_source_sha256": "585763e00ec68ec03512fe49507454f6c04ed0e2140d87afa61da58671ef8cce",
+  "upper_states": [
+    "idle_1",
+    "idle_2",
+    "idle_3",
+    "alert",
+    "move_1",
+    "move_2",
+    "move_3",
+    "dagit_1",
+    "dagit_2",
+    "dagit_3",
+    "hagupit_1",
+    "hagupit_2",
+    "hagupit_3",
+    "pagaspas_1",
+    "pagaspas_2",
+    "pagaspas_3",
+    "hit_1",
+    "hit_2",
+    "defeat",
+    "summon",
+    "victory"
+  ],
+  "lower_states": [
+    "idle_1",
+    "idle_2",
+    "idle_3",
+    "alert",
+    "hit",
+    "summon",
+    "victory"
+  ],
+  "fx": [
+    "dagit_fx.png",
+    "hagupit_fx.png",
+    "pagaspas_fx.png",
+    "hit_fx.png"
+  ]
+}

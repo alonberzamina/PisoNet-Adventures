@@ -1,0 +1,35 @@
+canonical_id,source_file,screen_group,status,orientation
+HOME-DIRECTION,approved_mockups/Modern mythic Pisonet Adventures home screen.png,Home,APPROVED,landscape
+HOME-RESPONSIVE,approved_mockups/Pisonet Adventures home screen comparison.png,Home,APPROVED,portrait+landscape
+PLAY-RESPONSIVE,approved_mockups/Pisonet Adventures play screen comparison.png,Play,APPROVED,portrait+landscape
+ART-DULA-PVP,generated_images/exec-0190f2ae-2c02-4aeb-8857-ee4c07aff652.png,Dula,REFERENCE ART,landscape
+SUROY-DIALOG-STATES,generated_images/exec-1a7fb6a7-b431-4614-9e33-3d18a3333e98.png,Suroy+System States,APPROVED GROUP,landscape
+ONLINE-RANKED-DIRECT,generated_images/exec-1c08d457-3a52-473b-bd50-5a0e1b8103f6.png,Dula Online,APPROVED GROUP,landscape
+BATTLE-TRAY-STATES,generated_images/exec-1d9832d2-e073-4b38-8738-c591dfa0ad52.png,Battle Tray,APPROVED GROUP,landscape
+ART-HOW-TO-PLAY,generated_images/exec-20412efd-9ca9-43e5-a147-adbfd14a09f2.png,How to Play,DESIGN LOCKED,landscape
+HOME-ILLUSTRATED,generated_images/exec-208a7e86-08d1-45ce-9de5-e38a557d5a5e.png,Home,APPROVED,landscape
+ACCOUNT-RECOVERY,generated_images/exec-2436cd76-f332-490a-91c9-c4e93f74d797.png,Account Recovery,APPROVED GROUP,mixed
+SUROY-MAP,generated_images/exec-37b15b0d-ab23-48e7-9e49-1907381e8656.png,Suroy,APPROVED GROUP,landscape
+DULA-MODE-ROUTES,generated_images/exec-41f56f60-c0b0-4d87-a385-bdefaa0290a5.png,Dula,APPROVED,landscape
+MOBILE-HOME-PLAY-TRAY-A,generated_images/exec-48ce344d-87a6-4b14-bcba-80fd57d4b2c3.png,Home+Play+Battle Tray,SUPERSEDED,mobile
+SETTINGS-GAMEPLAY-ACCESSIBILITY,generated_images/exec-498338e9-9dec-40fd-aa73-8b5028c1d5ac.png,Settings,APPROVED GROUP,landscape
+PLAY-PRODUCTION-DEVELOPMENT,generated_images/exec-4d727472-6473-47f0-b8d0-65023f340aba.png,Play,APPROVED,landscape
+COLLECTION-COIN-DETAILS,generated_images/exec-514ce00d-9ed9-4ee0-8718-5b03e1809b4f.png,Collection,APPROVED,landscape
+SUMMONING-DEVICES,generated_images/exec-561f7757-5dfa-424e-890d-11ebc149a5ca.png,Summoning Devices,APPROVED,landscape
+LOCAL-WIFI-COURT,generated_images/exec-65e03348-92f2-4735-8354-83baaa427cc2.png,Dula Local,APPROVED,landscape
+SYSTEM-STATES,generated_images/exec-72e0df78-aad2-4c3f-83ad-9ca69e55ad7d.png,System States,APPROVED GROUP,mixed
+DULA-AI-SETUP,generated_images/exec-75d70c49-1be7-4c13-aa21-b9bb7d744ee0.png,Dula vs AI,APPROVED,landscape
+ACCOUNT-SETTING,generated_images/exec-7b98f9cd-44e1-4475-9bf5-e0941f238314.png,Account+Setting,APPROVED,landscape
+MOBILE-HOME-PLAY-TRAY-B,generated_images/exec-812c817c-3015-40ba-8638-3b1038b5fabc.png,Home+Play+Battle Tray,APPROVED GROUP,mobile
+ACCOUNT-CORRECTED-PREVIEW,generated_images/exec-92e9209f-00e3-4d97-a6b8-c7298431adcc.png,Account,APPROVED FOR DIRECTION,landscape
+MANAGE-ACCOUNT-ACHIEVEMENTS,generated_images/exec-a33a2b76-61da-4b9d-8626-c5c7e0e4b0c7.png,Account,APPROVED GROUP,landscape
+RESULTS-DULA-SUROY,generated_images/exec-b2989658-9caa-464d-be4d-4ccbe6379f73.png,Results,APPROVED GROUP,landscape
+SETTINGS-SUPPORT-DOWNLOADS,generated_images/exec-b80094db-2460-43d8-8268-3ea930a54376.png,Settings,APPROVED GROUP,landscape
+LEGAL-TERMS-PRIVACY,generated_images/exec-bc91496c-a6d2-47a6-8e4c-5ee1219c051a.png,Legal,APPROVED GROUP,mixed
+SETTINGS-CONTROLS-DATA,generated_images/exec-bf832664-257e-4e50-bdd8-c28131ee8923.png,Settings,APPROVED GROUP,landscape
+DEV-TRAY-SUITE,generated_images/exec-c47421b9-61cb-4788-b68e-9babe9350dcd.png,Dev's Tray,APPROVED,landscape
+ACCOUNT-AUTH,generated_images/exec-d81ae652-75aa-4f15-992e-437b443559e2.png,Authentication,APPROVED,mixed
+ONLINE-LOCAL-SUMMARY,generated_images/exec-d983e67c-068a-499e-8ac0-afb05011c0f2.png,Dula,APPROVED GROUP,landscape
+EARLY-VISUAL-DIRECTIONS,generated_images/exec-e551ea7a-a3cf-41b4-af1c-19fc700fa494.png,Home,SUPERSEDED,exploration
+RANK-RECORD,generated_images/exec-f768a367-e951-4ba8-9015-6fc412f5e1db.png,Account,APPROVED GROUP,landscape
+ACCOUNT-LANDSCAPE-SCAFFOLD,generated_images/exec-4f2b0e2b-88da-4985-bc42-4dd45b0fb1a7.png,Account,RECONSTRUCTION,landscape

@@ -1,0 +1,16 @@
+﻿PISONET PNG UNUSED-ASSET AUDIT
+Target: C:\projects\PISONET\b2_105_1
+Generated: 09/07/2026 10:09:45
+
+Total PNG files: 344
+Likely unused PNG files: 200
+Estimated size of likely unused PNGs: 33.87 MB
+Duplicate hash groups: 10
+Manananggal PNG files: 110
+Legacy numbered Manananggal attack PNGs: 18
+
+IMPORTANT:
+- 'Likely unused' means no explicit full-path or filename reference was found in scanned text/source files.
+- Flutter can load assets dynamically, so review LIKELY_UNUSED_PNGS.csv before deleting anything.
+- A directory-level pubspec asset declaration does not prove runtime usage.
+- No files were deleted or modified by this audit.

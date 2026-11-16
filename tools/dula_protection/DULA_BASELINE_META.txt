@@ -1,0 +1,11 @@
+PISONET Adventures Dula Protection Baseline
+Captured: 2026-09-13 11:44:39 +08:00
+Project: C:\projects\PISONET\b2_105_1
+Protected file count: 182
+Combined manifest digest: 79b3ae016d78412676b96647ef82abc7eca1e940d0cb0b4b1b259123a506eabe
+
+Policy:
+- Suroy installers must treat protected Dula files as read-only.
+- Dula tests in this manifest must not be weakened or rewritten for Suroy.
+- Any baseline mismatch means STOP. Do not continue the Suroy patch.
+- Re-baselining requires explicit game-director authorization.

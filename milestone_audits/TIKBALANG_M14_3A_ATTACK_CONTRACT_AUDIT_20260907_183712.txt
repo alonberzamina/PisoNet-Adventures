@@ -1,0 +1,2857 @@
+﻿PISONET ADVENTURES
+M14.3A - TIKBALANG ATTACK CONTRACT AUDIT
+Generated: 2026-09-07 18:37:12
+Target: C:\projects\PISONET\b2_105_1
+
+PURPOSE
+Identify the actual current Tikbalang attack/skill IDs and contracts before production animation wiring.
+This audit makes no project code changes.
+
+=== EXACT / NEAR-EXACT TIKBALANG REFERENCES ===
+
+FILE: lib\app\app_state.dart
+LINE: 200
+     198:     'being:manananggal': 2,
+     199:     'being:sirena': 2,
+>>   200:     'being:tikbalang': 2,
+     201:     'power:ipo_ipo': 2,
+     202:     'trap:snare_wire': 2,
+
+FILE: lib\app\app_state.dart
+LINE: 214
+     212:     'being:sirena': 1,
+     213:     'being:manananggal': 1,
+>>   214:     'being:tikbalang': 1,
+     215:     'being:kapre': 1,
+     216:     'trap:snare_wire': 2,
+
+FILE: lib\data\prototype_beings.dart
+LINE: 25
+      23:   ),
+      24:   Being(
+>>    25:     id: 'tikbalang',
+      26:     name: 'Tikbalang',
+      27:     originalLocation: 'Luzon',
+
+FILE: lib\data\prototype_beings.dart
+LINE: 26
+      24:   Being(
+      25:     id: 'tikbalang',
+>>    26:     name: 'Tikbalang',
+      27:     originalLocation: 'Luzon',
+      28:     role: BeingRole.control,
+
+FILE: lib\data\prototype_combat_profiles.dart
+LINE: 126
+     124:   ),
+     125:   BeingCombatProfile(
+>>   126:     being: _being('tikbalang'),
+     127:     role: CombatRole.controller,
+     128:     maxHp: 110,
+
+FILE: lib\data\prototype_combat_profiles.dart
+LINE: 132
+     130:     attacks: const [
+     131:       BeingAttack(
+>>   132:         id: 'tikbalang_wild_kick',
+     133:         name: 'Sipa',
+     134:         range: AttackRange.melee,
+
+FILE: lib\data\prototype_combat_profiles.dart
+LINE: 145
+     143:       ),
+     144:       BeingAttack(
+>>   145:         id: 'tikbalang_lost_trail',
+     146:         name: 'Ikot-Ikot',
+     147:         range: AttackRange.range1,
+
+FILE: lib\features\dula\ai\baguhan_dula_ai_controller.dart
+LINE: 252
+     250:     String? desired;
+     251:     if(profile.id==DulaAiTacticalProfile.diego.id){
+>>   252:       final hasRusher=ownBeings.any((being)=>being.beingId=='aswang'||being.beingId=='tikbalang');
+     253:       final hasTiyanak=ownBeings.any((being)=>being.beingId=='tiyanak');
+     254:       final hasKapre=ownBeings.any((being)=>being.beingId=='kapre');
+
+FILE: lib\features\dula\ai\baguhan_dula_ai_controller.dart
+LINE: 255
+     253:       final hasTiyanak=ownBeings.any((being)=>being.beingId=='tiyanak');
+     254:       final hasKapre=ownBeings.any((being)=>being.beingId=='kapre');
+>>   255:       if(!hasRusher){desired=remaining('aswang')>0?'aswang':remaining('tikbalang')>0?'tikbalang':null;}
+     256:       else if(!hasTiyanak && remaining('tiyanak')>0){desired='tiyanak';}
+     257:       else if(!hasKapre && remaining('kapre')>0){desired='kapre';}
+
+FILE: lib\features\dula\ai\baguhan_dula_ai_controller.dart
+LINE: 476
+     474:     final opponentHome=state.viewerPlayerId=='player_a'?4:0;
+     475:     final rushers=ownBeings.where((being)=>
+>>   476:         being.beingId=='aswang'||being.beingId=='tikbalang').toList();
+     477:     final tiyanaks=ownBeings.where((being)=>being.beingId=='tiyanak').toList();
+     478:     final kapres=ownBeings.where((being)=>being.beingId=='kapre').toList();
+
+FILE: lib\features\dula\ai\baguhan_dula_ai_controller.dart
+LINE: 483
+     481:       if(rushers.isEmpty){
+     482:         if(action.beingId=='aswang')return 240;
+>>   483:         if(action.beingId=='tikbalang')return 220;
+     484:         return -90;
+     485:       }
+
+FILE: lib\features\dula\ai\baguhan_dula_ai_controller.dart
+LINE: 500
+     498:       if(actor==null)return 0;
+     499:       final destination=action.destinationZone!;
+>>   500:       if(actor.beingId=='aswang'||actor.beingId=='tikbalang'){
+     501:         final before=(actor.zoneIndex-opponentHome).abs();
+     502:         final after=(destination-opponentHome).abs();
+
+FILE: lib\features\dula\ai\dula_ai_action_executor.dart
+LINE: 188
+     186:         if (result.ok &&
+     187:             (attack.id == 'sirena_luring_song' ||
+>>   188:                 attack.id == 'tikbalang_wild_kick')) {
+     189:           final forcedMoveHex =
+     190:               match.exactHexByBeingInstance[target.instanceId];
+
+FILE: lib\features\dula\ai\dula_legal_action_enumerator.dart
+LINE: 256
+     254:           continue;
+     255:         }
+>>   256:         if (attack.id == 'tikbalang_lost_trail' &&
+     257:             match.isIkotIkotOnCooldown(attacker.instanceId)) {
+     258:           continue;
+
+FILE: lib\features\dula\ai\dula_legal_action_enumerator.dart
+LINE: 331
+     329:                   continue;
+     330:                 }
+>>   331:                 if((attack.id=='tikbalang_lost_trail' ||
+     332:                         attack.id=='kapre_smoke_burst') &&
+     333:                     HexEngagementRules.affectedHexes(
+
+FILE: lib\features\dula\domain\dula_match_controller.dart
+LINE: 820
+     818: 
+     819:   bool isLigawNaLandasActive(BattleBeingInstance being) =>
+>>   820:       being.being.id == 'tikbalang' &&
+     821:       !being.isDefeated &&
+     822:       affinitiesForBeingPosition(being).contains(AffinityType.forest);
+
+FILE: lib\features\dula\domain\dula_match_controller.dart
+LINE: 828
+     826:     required BattleBeingInstance target,
+     827:     required BeingAttack attack,
+>>   828:   }) => attack.id == 'tikbalang_wild_kick' &&
+     829:           target.ownerId != attacker.ownerId &&
+     830:           !target.isDefeated &&
+
+FILE: lib\features\dula\domain\dula_match_controller.dart
+LINE: 932
+     930:     required BattleBeingInstance target,
+     931:   }) {
+>>   932:     if (attacker.being.id != 'tikbalang' ||
+     933:         attacker.ownerId == target.ownerId ||
+     934:         target.isDefeated ||
+
+FILE: lib\features\dula\domain\dula_match_controller.dart
+LINE: 1710
+    1708:     }
+    1709:     if(attack.id=='sirena_luring_song' ||
+>>  1710:         attack.id=='tikbalang_lost_trail') {
+    1711:       return false;
+    1712:     }
+
+FILE: lib\features\dula\domain\dula_match_controller.dart
+LINE: 1827
+    1825:       return false;
+    1826:     }
+>>  1827:     if (attack.id == 'tikbalang_lost_trail' &&
+    1828:         isIkotIkotOnCooldown(attacker.instanceId)) {
+    1829:       return false;
+
+FILE: lib\features\dula\domain\dula_match_controller.dart
+LINE: 1865
+    1863:       return !hasActiveFlashFlood(attacker!.instanceId);
+    1864:     }
+>>  1865:     if (attack.id == 'tikbalang_lost_trail') {
+    1866:       return !isIkotIkotOnCooldown(attacker!.instanceId) &&
+    1867:           HexEngagementRules.affectedHexes(
+
+FILE: lib\features\dula\domain\dula_match_controller.dart
+LINE: 2163
+    2161:     }
+    2162: 
+>>  2163:     if (attack.id == 'tikbalang_lost_trail') {
+    2164:       if (attacker.being.id != 'tikbalang' ||
+    2165:           isIkotIkotOnCooldown(attacker.instanceId)) {
+
+FILE: lib\features\dula\domain\dula_match_controller.dart
+LINE: 2164
+    2162: 
+    2163:     if (attack.id == 'tikbalang_lost_trail') {
+>>  2164:       if (attacker.being.id != 'tikbalang' ||
+    2165:           isIkotIkotOnCooldown(attacker.instanceId)) {
+    2166:         return const M3ActionResult(
+
+FILE: lib\features\dula\domain\dula_match_controller.dart
+LINE: 2899
+    2897:       attack: attack,
+    2898:     );
+>>  2899:     final sipaDestination = attack.id == 'tikbalang_wild_kick'
+    2900:         ? sipaPushDestination(attacker: attacker, target: target)
+    2901:         : null;
+
+FILE: lib\features\dula\domain\dula_match_controller.dart
+LINE: 2951
+    2949:       '${ligawNaLandasBonus > 0 ? ' LIGAW NA LANDAS +12 DAMAGE.' : ''}'
+    2950:       '${pitikBatoAffinityBonus > 0 ? ' VILLAGE/FOREST +6 DAMAGE.' : ''}'
+>>  2951:       '${attack.id == 'tikbalang_wild_kick' ? (sipaPushed ? ' SIPA PUSHED.' : ' SIPA PUSH BLOCKED.') : ''}',
+    2952:     );
+    2953: 
+
+FILE: lib\features\dula\domain\dula_match_controller.dart
+LINE: 2971
+    2969:       '${ligawNaLandasBonus > 0 ? ' LIGAW NA LANDAS +12 DAMAGE.' : ''}'
+    2970:       '${pitikBatoAffinityBonus > 0 ? ' VILLAGE/FOREST +6 DAMAGE.' : ''}'
+>>  2971:       '${attack.id == 'tikbalang_wild_kick' ? (sipaPushed ? ' SIPA PUSHED.' : ' SIPA PUSH BLOCKED.') : ''}'
+    2972:       '${tikTikHealing > 0 ? ' Aswang restored $tikTikHealing HP.' : ''}',
+    2973:     );
+
+FILE: lib\features\dula\domain\dula_match_controller.dart
+LINE: 3450
+    3448:         continue;
+    3449:       }
+>>  3450:       if (b.being.id == 'aswang' || b.being.id == 'tikbalang') continue;
+    3451:       if(affinityEffectType==AffinityEffectType.type2 && affinityHealingRoundByBeing[b.instanceId]==round)continue;
+    3452:       // Type 1 preserves the established +30 HP behavior. Type 2 divides a
+
+FILE: lib\features\dula\local\local_dula_lan_session.dart
+LINE: 117
+     115:   static const Set<String> knownCoinIds=<String>{
+     116:     'being:aswang','being:duwende','being:tiyanak','being:kapre',
+>>   117:     'being:manananggal','being:sirena','being:tikbalang',
+     118:     'power:ipo_ipo','trap:snare_wire','trap:guardian_veil',
+     119:   };
+
+FILE: lib\features\dula\presentation\b1_forest_terrain_prototype_screen.dart
+LINE: 270
+     268:   static const _hudCoins=<({String name,String coinKey,int qty})>[
+     269:     (name:'ASWANG',coinKey:'being:aswang',qty:2),
+>>   270:     (name:'TIKBALANG',coinKey:'being:tikbalang',qty:1),
+     271:     (name:'KAPRE',coinKey:'being:kapre',qty:1),
+     272:     (name:'MANANANGGAL',coinKey:'being:manananggal',qty:1),
+
+FILE: lib\features\dula\presentation\b1_forest_terrain_prototype_screen.dart
+LINE: 1174
+    1172:           ?_beingHexByInstance[decision.action.actorInstanceId]
+    1173:           :decision.action.attackId=='sirena_luring_song' ||
+>>  1174:                   decision.action.attackId=='tikbalang_wild_kick'
+    1175:               ?_beingHexByInstance[decision.action.targetInstanceId]
+    1176:               :null;
+
+FILE: lib\features\dula\presentation\b1_forest_terrain_prototype_screen.dart
+LINE: 2112
+    2110:       return;
+    2111:     }
+>>  2112:     if(attack.id=='tikbalang_lost_trail' &&
+    2113:         match.isIkotIkotOnCooldown(being.instanceId)){
+    2114:       _battleAudio.invalidAction();
+
+FILE: lib\features\dula\presentation\b1_forest_terrain_prototype_screen.dart
+LINE: 2466
+    2464:     final beforeAttackerHp=attacker.hp;
+    2465:     final forcedMoveFromHex=attack.id=='sirena_luring_song' ||
+>>  2466:             attack.id=='tikbalang_wild_kick'
+    2467:         ?_beingHexByInstance[target.instanceId]
+    2468:         :null;
+
+FILE: lib\features\dula\presentation\b1_forest_terrain_prototype_screen.dart
+LINE: 2474
+    2472:     if(!result.ok)return;
+    2473:     final forcedMoveToHex=attack.id=='sirena_luring_song' ||
+>>  2474:             attack.id=='tikbalang_wild_kick'
+    2475:         ?match.exactHexByBeingInstance[target.instanceId]
+    2476:         :null;
+
+FILE: lib\features\dula\presentation\b1_forest_terrain_prototype_screen.dart
+LINE: 9911
+    9909:                     );
+    9910:                     final showAffinityAura=being.being.id!='aswang' &&
+>>  9911:                         being.being.id!='tikbalang' &&
+    9912:                         affinityActive;
+    9913:                     final showHealingBurst=activeHealingInstanceIds.contains(being.instanceId);
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 19
+      17: import 'manananggal_defeat_presentation.dart';
+      18: import 'manananggal_victory_presentation.dart';
+>>    19: import 'tikbalang_animation_runtime.dart';
+      20: 
+      21: String beingBattleAsset(String beingId) => 'assets/beings/$beingId.png';
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 55
+      53: const Key sirenaMovePoseKey=ValueKey('sirena_move_pose');
+      54: const Key manananggalMovePoseKey=ValueKey('manananggal_move_pose');
+>>    55: const Key tikbalangMovePoseKey = ValueKey('tikbalang_move_pose');
+      56: const Key manananggalDagitEffectKey=ValueKey('manananggal_dagit_air_slash');
+      57: const Key manananggalHagupitEffectKey=ValueKey('manananggal_hagupit_lash_arc');
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 319
+     317:           ManananggalAnimationState.move
+     318:         ]!.duration;
+>>   319:       }else if(widget.beingId=='tikbalang'){
+     320:         _moveController.duration=tikbalangAnimationContracts[
+     321:           TikbalangAnimationState.move
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 320
+     318:         ]!.duration;
+     319:       }else if(widget.beingId=='tikbalang'){
+>>   320:         _moveController.duration=tikbalangAnimationContracts[
+     321:           TikbalangAnimationState.move
+     322:         ]!.duration;
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 321
+     319:       }else if(widget.beingId=='tikbalang'){
+     320:         _moveController.duration=tikbalangAnimationContracts[
+>>   321:           TikbalangAnimationState.move
+     322:         ]!.duration;
+     323:       }
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 396
+     394:           'duwende' => (rise: 2.0, sway: 1.0, scale: .022),
+     395:           'kapre' => (rise: 1.2, sway: .6, scale: .010),
+>>   396:           'tikbalang' => (rise: 1.8, sway: .8, scale: .012),
+     397:           _ => (rise: 2.2, sway: 1.1, scale: .016),
+     398:         };
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 404
+     402:         final isSirena=widget.beingId=='sirena';
+     403:         final isManananggal=widget.beingId=='manananggal';
+>>   404:         final isTikbalang=widget.beingId=='tikbalang';        final movePresentationActive =
+     405:             widget.moveActive || _moveController.isAnimating;
+     406:         final tikbalangState = widget.defeated
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 406
+     404:         final isTikbalang=widget.beingId=='tikbalang';        final movePresentationActive =
+     405:             widget.moveActive || _moveController.isAnimating;
+>>   406:         final tikbalangState = widget.defeated
+     407:             ? TikbalangAnimationState.defeat
+     408:             : widget.victorious
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 407
+     405:             widget.moveActive || _moveController.isAnimating;
+     406:         final tikbalangState = widget.defeated
+>>   407:             ? TikbalangAnimationState.defeat
+     408:             : widget.victorious
+     409:             ? TikbalangAnimationState.victory
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 409
+     407:             ? TikbalangAnimationState.defeat
+     408:             : widget.victorious
+>>   409:             ? TikbalangAnimationState.victory
+     410:             : _summonController.isAnimating
+     411:             ? TikbalangAnimationState.summon
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 411
+     409:             ? TikbalangAnimationState.victory
+     410:             : _summonController.isAnimating
+>>   411:             ? TikbalangAnimationState.summon
+     412:             : _recoilController.isAnimating
+     413:             ? TikbalangAnimationState.hit
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 413
+     411:             ? TikbalangAnimationState.summon
+     412:             : _recoilController.isAnimating
+>>   413:             ? TikbalangAnimationState.hit
+     414:             : _attackController.isAnimating
+     415:             ? TikbalangAnimationState.attack1
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 415
+     413:             ? TikbalangAnimationState.hit
+     414:             : _attackController.isAnimating
+>>   415:             ? TikbalangAnimationState.attack1
+     416:             : movePresentationActive
+     417:             ? TikbalangAnimationState.move
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 417
+     415:             ? TikbalangAnimationState.attack1
+     416:             : movePresentationActive
+>>   417:             ? TikbalangAnimationState.move
+     418:             : widget.selected
+     419:             ? TikbalangAnimationState.alert
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 419
+     417:             ? TikbalangAnimationState.move
+     418:             : widget.selected
+>>   419:             ? TikbalangAnimationState.alert
+     420:             : TikbalangAnimationState.idle;
+     421:         final tikbalangProgress = switch (tikbalangState) {
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 420
+     418:             : widget.selected
+     419:             ? TikbalangAnimationState.alert
+>>   420:             : TikbalangAnimationState.idle;
+     421:         final tikbalangProgress = switch (tikbalangState) {
+     422:           TikbalangAnimationState.defeat => _defeatController.value,
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 421
+     419:             ? TikbalangAnimationState.alert
+     420:             : TikbalangAnimationState.idle;
+>>   421:         final tikbalangProgress = switch (tikbalangState) {
+     422:           TikbalangAnimationState.defeat => _defeatController.value,
+     423:           TikbalangAnimationState.victory => _victoryController.value,
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 422
+     420:             : TikbalangAnimationState.idle;
+     421:         final tikbalangProgress = switch (tikbalangState) {
+>>   422:           TikbalangAnimationState.defeat => _defeatController.value,
+     423:           TikbalangAnimationState.victory => _victoryController.value,
+     424:           TikbalangAnimationState.summon => _summonController.value,
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 423
+     421:         final tikbalangProgress = switch (tikbalangState) {
+     422:           TikbalangAnimationState.defeat => _defeatController.value,
+>>   423:           TikbalangAnimationState.victory => _victoryController.value,
+     424:           TikbalangAnimationState.summon => _summonController.value,
+     425:           TikbalangAnimationState.hit => _recoilController.value,
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 424
+     422:           TikbalangAnimationState.defeat => _defeatController.value,
+     423:           TikbalangAnimationState.victory => _victoryController.value,
+>>   424:           TikbalangAnimationState.summon => _summonController.value,
+     425:           TikbalangAnimationState.hit => _recoilController.value,
+     426:           TikbalangAnimationState.attack1 => _attackController.value,
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 425
+     423:           TikbalangAnimationState.victory => _victoryController.value,
+     424:           TikbalangAnimationState.summon => _summonController.value,
+>>   425:           TikbalangAnimationState.hit => _recoilController.value,
+     426:           TikbalangAnimationState.attack1 => _attackController.value,
+     427:           TikbalangAnimationState.attack2 => _attackController.value,
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 426
+     424:           TikbalangAnimationState.summon => _summonController.value,
+     425:           TikbalangAnimationState.hit => _recoilController.value,
+>>   426:           TikbalangAnimationState.attack1 => _attackController.value,
+     427:           TikbalangAnimationState.attack2 => _attackController.value,
+     428:           TikbalangAnimationState.special => _attackController.value,
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 427
+     425:           TikbalangAnimationState.hit => _recoilController.value,
+     426:           TikbalangAnimationState.attack1 => _attackController.value,
+>>   427:           TikbalangAnimationState.attack2 => _attackController.value,
+     428:           TikbalangAnimationState.special => _attackController.value,
+     429:           TikbalangAnimationState.move => _moveController.isAnimating
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 428
+     426:           TikbalangAnimationState.attack1 => _attackController.value,
+     427:           TikbalangAnimationState.attack2 => _attackController.value,
+>>   428:           TikbalangAnimationState.special => _attackController.value,
+     429:           TikbalangAnimationState.move => _moveController.isAnimating
+     430:               ? _moveController.value
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 429
+     427:           TikbalangAnimationState.attack2 => _attackController.value,
+     428:           TikbalangAnimationState.special => _attackController.value,
+>>   429:           TikbalangAnimationState.move => _moveController.isAnimating
+     430:               ? _moveController.value
+     431:               : _idleController.value,
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 432
+     430:               ? _moveController.value
+     431:               : _idleController.value,
+>>   432:           TikbalangAnimationState.alert => .72,
+     433:           TikbalangAnimationState.idle => _idleController.value,
+     434:         };
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 433
+     431:               : _idleController.value,
+     432:           TikbalangAnimationState.alert => .72,
+>>   433:           TikbalangAnimationState.idle => _idleController.value,
+     434:         };
+     435:         final tikbalangProductionFrameActive =
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 435
+     433:           TikbalangAnimationState.idle => _idleController.value,
+     434:         };
+>>   435:         final tikbalangProductionFrameActive =
+     436:             isTikbalang &&
+     437:             tikbalangUsesProductionBaseFrame(tikbalangState);
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 436
+     434:         };
+     435:         final tikbalangProductionFrameActive =
+>>   436:             isTikbalang &&
+     437:             tikbalangUsesProductionBaseFrame(tikbalangState);
+     438:         final tikbalangDedicatedRenderActive = isTikbalang;
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 437
+     435:         final tikbalangProductionFrameActive =
+     436:             isTikbalang &&
+>>   437:             tikbalangUsesProductionBaseFrame(tikbalangState);
+     438:         final tikbalangDedicatedRenderActive = isTikbalang;
+     439:         final tikbalangFrameDirection = _facesRight ? 'right' : 'left';
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 438
+     436:             isTikbalang &&
+     437:             tikbalangUsesProductionBaseFrame(tikbalangState);
+>>   438:         final tikbalangDedicatedRenderActive = isTikbalang;
+     439:         final tikbalangFrameDirection = _facesRight ? 'right' : 'left';
+     440:         final tikbalangFrameName =
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 439
+     437:             tikbalangUsesProductionBaseFrame(tikbalangState);
+     438:         final tikbalangDedicatedRenderActive = isTikbalang;
+>>   439:         final tikbalangFrameDirection = _facesRight ? 'right' : 'left';
+     440:         final tikbalangFrameName =
+     441:             tikbalangUsesProductionBaseFrame(tikbalangState)
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 440
+     438:         final tikbalangDedicatedRenderActive = isTikbalang;
+     439:         final tikbalangFrameDirection = _facesRight ? 'right' : 'left';
+>>   440:         final tikbalangFrameName =
+     441:             tikbalangUsesProductionBaseFrame(tikbalangState)
+     442:             ? tikbalangPoseName(
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 441
+     439:         final tikbalangFrameDirection = _facesRight ? 'right' : 'left';
+     440:         final tikbalangFrameName =
+>>   441:             tikbalangUsesProductionBaseFrame(tikbalangState)
+     442:             ? tikbalangPoseName(
+     443:                 tikbalangState,
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 442
+     440:         final tikbalangFrameName =
+     441:             tikbalangUsesProductionBaseFrame(tikbalangState)
+>>   442:             ? tikbalangPoseName(
+     443:                 tikbalangState,
+     444:                 tikbalangProgress,
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 443
+     441:             tikbalangUsesProductionBaseFrame(tikbalangState)
+     442:             ? tikbalangPoseName(
+>>   443:                 tikbalangState,
+     444:                 tikbalangProgress,
+     445:               )
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 444
+     442:             ? tikbalangPoseName(
+     443:                 tikbalangState,
+>>   444:                 tikbalangProgress,
+     445:               )
+     446:             : switch (tikbalangState) {
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 446
+     444:                 tikbalangProgress,
+     445:               )
+>>   446:             : switch (tikbalangState) {
+     447:                 TikbalangAnimationState.summon => 'idle_1',
+     448:                 TikbalangAnimationState.attack1 => 'alert',
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 447
+     445:               )
+     446:             : switch (tikbalangState) {
+>>   447:                 TikbalangAnimationState.summon => 'idle_1',
+     448:                 TikbalangAnimationState.attack1 => 'alert',
+     449:                 TikbalangAnimationState.attack2 => 'alert',
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 448
+     446:             : switch (tikbalangState) {
+     447:                 TikbalangAnimationState.summon => 'idle_1',
+>>   448:                 TikbalangAnimationState.attack1 => 'alert',
+     449:                 TikbalangAnimationState.attack2 => 'alert',
+     450:                 TikbalangAnimationState.special => 'alert',
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 449
+     447:                 TikbalangAnimationState.summon => 'idle_1',
+     448:                 TikbalangAnimationState.attack1 => 'alert',
+>>   449:                 TikbalangAnimationState.attack2 => 'alert',
+     450:                 TikbalangAnimationState.special => 'alert',
+     451:                 TikbalangAnimationState.hit => 'alert',
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 450
+     448:                 TikbalangAnimationState.attack1 => 'alert',
+     449:                 TikbalangAnimationState.attack2 => 'alert',
+>>   450:                 TikbalangAnimationState.special => 'alert',
+     451:                 TikbalangAnimationState.hit => 'alert',
+     452:                 TikbalangAnimationState.defeat => 'idle_1',
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 451
+     449:                 TikbalangAnimationState.attack2 => 'alert',
+     450:                 TikbalangAnimationState.special => 'alert',
+>>   451:                 TikbalangAnimationState.hit => 'alert',
+     452:                 TikbalangAnimationState.defeat => 'idle_1',
+     453:                 TikbalangAnimationState.victory => 'alert',
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 452
+     450:                 TikbalangAnimationState.special => 'alert',
+     451:                 TikbalangAnimationState.hit => 'alert',
+>>   452:                 TikbalangAnimationState.defeat => 'idle_1',
+     453:                 TikbalangAnimationState.victory => 'alert',
+     454:                 TikbalangAnimationState.idle => 'idle_1',
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 453
+     451:                 TikbalangAnimationState.hit => 'alert',
+     452:                 TikbalangAnimationState.defeat => 'idle_1',
+>>   453:                 TikbalangAnimationState.victory => 'alert',
+     454:                 TikbalangAnimationState.idle => 'idle_1',
+     455:                 TikbalangAnimationState.alert => 'alert',
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 454
+     452:                 TikbalangAnimationState.defeat => 'idle_1',
+     453:                 TikbalangAnimationState.victory => 'alert',
+>>   454:                 TikbalangAnimationState.idle => 'idle_1',
+     455:                 TikbalangAnimationState.alert => 'alert',
+     456:                 TikbalangAnimationState.move => 'move_1',
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 455
+     453:                 TikbalangAnimationState.victory => 'alert',
+     454:                 TikbalangAnimationState.idle => 'idle_1',
+>>   455:                 TikbalangAnimationState.alert => 'alert',
+     456:                 TikbalangAnimationState.move => 'move_1',
+     457:               };
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 456
+     454:                 TikbalangAnimationState.idle => 'idle_1',
+     455:                 TikbalangAnimationState.alert => 'alert',
+>>   456:                 TikbalangAnimationState.move => 'move_1',
+     457:               };
+     458:         final tikbalangFrameAsset =
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 458
+     456:                 TikbalangAnimationState.move => 'move_1',
+     457:               };
+>>   458:         final tikbalangFrameAsset =
+     459:             'assets/beings/tikbalang_production_atlas/'
+     460:             'tikbalang_${tikbalangFrameDirection}_$tikbalangFrameName.png';
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 459
+     457:               };
+     458:         final tikbalangFrameAsset =
+>>   459:             'assets/beings/tikbalang_production_atlas/'
+     460:             'tikbalang_${tikbalangFrameDirection}_$tikbalangFrameName.png';
+     461:         final tikbalangFallbackAsset =
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 460
+     458:         final tikbalangFrameAsset =
+     459:             'assets/beings/tikbalang_production_atlas/'
+>>   460:             'tikbalang_${tikbalangFrameDirection}_$tikbalangFrameName.png';
+     461:         final tikbalangFallbackAsset =
+     462:             'assets/beings/tikbalang_production_atlas/'
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 461
+     459:             'assets/beings/tikbalang_production_atlas/'
+     460:             'tikbalang_${tikbalangFrameDirection}_$tikbalangFrameName.png';
+>>   461:         final tikbalangFallbackAsset =
+     462:             'assets/beings/tikbalang_production_atlas/'
+     463:             'tikbalang_${tikbalangFrameDirection}_idle_1.png';
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 462
+     460:             'tikbalang_${tikbalangFrameDirection}_$tikbalangFrameName.png';
+     461:         final tikbalangFallbackAsset =
+>>   462:             'assets/beings/tikbalang_production_atlas/'
+     463:             'tikbalang_${tikbalangFrameDirection}_idle_1.png';
+     464:         final tikbalangMotion = sampleTikbalangMotion(
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 463
+     461:         final tikbalangFallbackAsset =
+     462:             'assets/beings/tikbalang_production_atlas/'
+>>   463:             'tikbalang_${tikbalangFrameDirection}_idle_1.png';
+     464:         final tikbalangMotion = sampleTikbalangMotion(
+     465:           tikbalangState,
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 464
+     462:             'assets/beings/tikbalang_production_atlas/'
+     463:             'tikbalang_${tikbalangFrameDirection}_idle_1.png';
+>>   464:         final tikbalangMotion = sampleTikbalangMotion(
+     465:           tikbalangState,
+     466:           tikbalangProgress,
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 465
+     463:             'tikbalang_${tikbalangFrameDirection}_idle_1.png';
+     464:         final tikbalangMotion = sampleTikbalangMotion(
+>>   465:           tikbalangState,
+     466:           tikbalangProgress,
+     467:           facesRight: _facesRight,
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 466
+     464:         final tikbalangMotion = sampleTikbalangMotion(
+     465:           tikbalangState,
+>>   466:           tikbalangProgress,
+     467:           facesRight: _facesRight,
+     468:           reduceMotion: _motionDisabled,
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 907
+     905:             :isAswang
+     906:             ?aswangMotion.x*widget.size
+>>   907:             : tikbalangProductionFrameActive ? tikbalangMotion.x * widget.size
+     908:             :usesTiyanakFrames
+     909:             ?(applyProceduralFrameMotion?tiyanakMotion.x*widget.size:0.0)
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 922
+     920:             :isAswang
+     921:             ?aswangMotion.y*widget.size
+>>   922:             : tikbalangProductionFrameActive ? tikbalangMotion.y * widget.size
+     923:             :usesTiyanakFrames
+     924:             ?(applyProceduralFrameMotion?tiyanakMotion.y*widget.size:0.0)
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 959
+     957:               :isAswang
+     958:               ?aswangMotion.rotation
+>>   959:               : tikbalangProductionFrameActive ? tikbalangMotion.rotation
+     960:                   :usesTiyanakFrames
+     961:               ?(applyProceduralFrameMotion?tiyanakMotion.rotation:0)
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 974
+     972:                 :isAswang
+     973:                 ?aswangMotion.scaleX
+>>   974:                 : tikbalangProductionFrameActive ? tikbalangMotion.scaleX
+     975:                         :usesTiyanakFrames
+     976:                 ?(applyProceduralFrameMotion?tiyanakMotion.scaleX:1)
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 986
+     984:                 :isAswang
+     985:                 ?aswangMotion.scaleY
+>>   986:                 : tikbalangProductionFrameActive ? tikbalangMotion.scaleY
+     987:                         :usesTiyanakFrames
+     988:                 ?(applyProceduralFrameMotion?tiyanakMotion.scaleY:1)
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 1072
+    1070:                     alignment: Alignment.center,
+    1071:                     transform: Matrix4.diagonal3Values(
+>>  1072:                       usesTiyanakFrames||usesAswangFrames||isDuwende||isSirena||isManananggal||tikbalangDedicatedRenderActive
+    1073:                           ?1
+    1074:                           :direction,
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 1163
+    1161:                                     ),
+    1162:                                   )
+>>  1163:                                   : tikbalangDedicatedRenderActive
+    1164:                                             ? Image.asset(
+    1165:                                                 tikbalangFrameAsset,
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 1165
+    1163:                                   : tikbalangDedicatedRenderActive
+    1164:                                             ? Image.asset(
+>>  1165:                                                 tikbalangFrameAsset,
+    1166:                                                 key: ValueKey<String>(tikbalangFrameAsset),
+    1167:                                                 fit: BoxFit.contain,
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 1166
+    1164:                                             ? Image.asset(
+    1165:                                                 tikbalangFrameAsset,
+>>  1166:                                                 key: ValueKey<String>(tikbalangFrameAsset),
+    1167:                                                 fit: BoxFit.contain,
+    1168:                                                 alignment: Alignment.bottomCenter,
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 1172
+    1170:                                                 gaplessPlayback: true,
+    1171:                                                 errorBuilder: (_, _, _) => Image.asset(
+>>  1172:                                                   tikbalangFallbackAsset,
+    1173:                                                   key: ValueKey<String>(
+    1174:                                                     tikbalangFallbackAsset,
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 1174
+    1172:                                                   tikbalangFallbackAsset,
+    1173:                                                   key: ValueKey<String>(
+>>  1174:                                                     tikbalangFallbackAsset,
+    1175:                                                   ),
+    1176:                                                   fit: BoxFit.contain,
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+LINE: 1203
+    1201:                                     alignment:Alignment.bottomCenter,
+    1202:                                     filterQuality:FilterQuality.medium,
+>>  1203:                                     gaplessPlayback:usesTiyanakFrames||isManananggal||tikbalangProductionFrameActive,
+    1204:                                     errorBuilder:(_,_,_)=>
+    1205:                                         const SizedBox.shrink(),
+
+FILE: lib\features\dula\presentation\professional_being_animation_runtime.dart
+LINE: 84
+      82:       idleDuration: Duration(milliseconds: 2500),
+      83:     ),
+>>    84:     'tikbalang': ProfessionalBeingVisualProfile(
+      85:       beingId: 'tikbalang',
+      86:       occupiedHexScale: .95,
+
+FILE: lib\features\dula\presentation\professional_being_animation_runtime.dart
+LINE: 85
+      83:     ),
+      84:     'tikbalang': ProfessionalBeingVisualProfile(
+>>    85:       beingId: 'tikbalang',
+      86:       occupiedHexScale: .95,
+      87:       idleDuration: Duration(milliseconds: 2700),
+
+FILE: lib\features\dula\presentation\tikbalang_animation_runtime.dart
+LINE: 1
+>>     1: enum TikbalangAnimationState {
+       2:   idle,
+       3:   alert,
+
+FILE: lib\features\dula\presentation\tikbalang_animation_runtime.dart
+LINE: 14
+      12: }
+      13: 
+>>    14: class TikbalangAnimationContract {
+      15:   const TikbalangAnimationContract({
+      16:     required this.duration,
+
+FILE: lib\features\dula\presentation\tikbalang_animation_runtime.dart
+LINE: 15
+      13: 
+      14: class TikbalangAnimationContract {
+>>    15:   const TikbalangAnimationContract({
+      16:     required this.duration,
+      17:   });
+
+FILE: lib\features\dula\presentation\tikbalang_animation_runtime.dart
+LINE: 22
+      20: }
+      21: 
+>>    22: const tikbalangAnimationContracts =
+      23:     <TikbalangAnimationState, TikbalangAnimationContract>{
+      24:   TikbalangAnimationState.idle: TikbalangAnimationContract(
+
+FILE: lib\features\dula\presentation\tikbalang_animation_runtime.dart
+LINE: 23
+      21: 
+      22: const tikbalangAnimationContracts =
+>>    23:     <TikbalangAnimationState, TikbalangAnimationContract>{
+      24:   TikbalangAnimationState.idle: TikbalangAnimationContract(
+      25:     duration: Duration(milliseconds: 1500),
+
+FILE: lib\features\dula\presentation\tikbalang_animation_runtime.dart
+LINE: 24
+      22: const tikbalangAnimationContracts =
+      23:     <TikbalangAnimationState, TikbalangAnimationContract>{
+>>    24:   TikbalangAnimationState.idle: TikbalangAnimationContract(
+      25:     duration: Duration(milliseconds: 1500),
+      26:   ),
+
+FILE: lib\features\dula\presentation\tikbalang_animation_runtime.dart
+LINE: 27
+      25:     duration: Duration(milliseconds: 1500),
+      26:   ),
+>>    27:   TikbalangAnimationState.alert: TikbalangAnimationContract(
+      28:     duration: Duration(milliseconds: 720),
+      29:   ),
+
+FILE: lib\features\dula\presentation\tikbalang_animation_runtime.dart
+LINE: 30
+      28:     duration: Duration(milliseconds: 720),
+      29:   ),
+>>    30:   TikbalangAnimationState.move: TikbalangAnimationContract(
+      31:     duration: Duration(milliseconds: 980),
+      32:   ),
+
+FILE: lib\features\dula\presentation\tikbalang_animation_runtime.dart
+LINE: 35
+      33: };
+      34: 
+>>    35: bool tikbalangUsesProductionBaseFrame(TikbalangAnimationState state) =>
+      36:     switch (state) {
+      37:       TikbalangAnimationState.idle ||
+
+FILE: lib\features\dula\presentation\tikbalang_animation_runtime.dart
+LINE: 37
+      35: bool tikbalangUsesProductionBaseFrame(TikbalangAnimationState state) =>
+      36:     switch (state) {
+>>    37:       TikbalangAnimationState.idle ||
+      38:       TikbalangAnimationState.alert ||
+      39:       TikbalangAnimationState.move => true,
+
+FILE: lib\features\dula\presentation\tikbalang_animation_runtime.dart
+LINE: 38
+      36:     switch (state) {
+      37:       TikbalangAnimationState.idle ||
+>>    38:       TikbalangAnimationState.alert ||
+      39:       TikbalangAnimationState.move => true,
+      40:       _ => false,
+
+FILE: lib\features\dula\presentation\tikbalang_animation_runtime.dart
+LINE: 39
+      37:       TikbalangAnimationState.idle ||
+      38:       TikbalangAnimationState.alert ||
+>>    39:       TikbalangAnimationState.move => true,
+      40:       _ => false,
+      41:     };
+
+FILE: lib\features\dula\presentation\tikbalang_animation_runtime.dart
+LINE: 43
+      41:     };
+      42: 
+>>    43: String tikbalangPoseName(
+      44:   TikbalangAnimationState state,
+      45:   double progress,
+
+FILE: lib\features\dula\presentation\tikbalang_animation_runtime.dart
+LINE: 44
+      42: 
+      43: String tikbalangPoseName(
+>>    44:   TikbalangAnimationState state,
+      45:   double progress,
+      46: ) {
+
+FILE: lib\features\dula\presentation\tikbalang_animation_runtime.dart
+LINE: 50
+      48: 
+      49:   return switch (state) {
+>>    50:     TikbalangAnimationState.idle =>
+      51:       t < .34
+      52:           ? 'idle_1'
+
+FILE: lib\features\dula\presentation\tikbalang_animation_runtime.dart
+LINE: 56
+      54:           ? 'idle_2'
+      55:           : 'idle_3',
+>>    56:     TikbalangAnimationState.alert => 'alert',
+      57:     TikbalangAnimationState.move =>
+      58:       t < .34
+
+FILE: lib\features\dula\presentation\tikbalang_animation_runtime.dart
+LINE: 57
+      55:           : 'idle_3',
+      56:     TikbalangAnimationState.alert => 'alert',
+>>    57:     TikbalangAnimationState.move =>
+      58:       t < .34
+      59:           ? 'move_1'
+
+FILE: lib\features\dula\presentation\tikbalang_animation_runtime.dart
+LINE: 67
+      65: }
+      66: 
+>>    67: class TikbalangMotion {
+      68:   const TikbalangMotion({
+      69:     required this.x,
+
+FILE: lib\features\dula\presentation\tikbalang_animation_runtime.dart
+LINE: 68
+      66: 
+      67: class TikbalangMotion {
+>>    68:   const TikbalangMotion({
+      69:     required this.x,
+      70:     required this.y,
+
+FILE: lib\features\dula\presentation\tikbalang_animation_runtime.dart
+LINE: 83
+      81: }
+      82: 
+>>    83: TikbalangMotion sampleTikbalangMotion(
+      84:   TikbalangAnimationState state,
+      85:   double progress, {
+
+FILE: lib\features\dula\presentation\tikbalang_animation_runtime.dart
+LINE: 84
+      82: 
+      83: TikbalangMotion sampleTikbalangMotion(
+>>    84:   TikbalangAnimationState state,
+      85:   double progress, {
+      86:   required bool facesRight,
+
+FILE: lib\features\dula\presentation\tikbalang_animation_runtime.dart
+LINE: 89
+      87:   bool reduceMotion = false,
+      88: }) {
+>>    89:   if (reduceMotion || !tikbalangUsesProductionBaseFrame(state)) {
+      90:     return const TikbalangMotion(
+      91:       x: 0,
+
+FILE: lib\features\dula\presentation\tikbalang_animation_runtime.dart
+LINE: 90
+      88: }) {
+      89:   if (reduceMotion || !tikbalangUsesProductionBaseFrame(state)) {
+>>    90:     return const TikbalangMotion(
+      91:       x: 0,
+      92:       y: 0,
+
+FILE: lib\features\dula\presentation\tikbalang_animation_runtime.dart
+LINE: 103
+     101: 
+     102:   return switch (state) {
+>>   103:     TikbalangAnimationState.idle => () {
+     104:         final wave = .5 - (.5 - t).abs();
+     105:         return TikbalangMotion(
+
+FILE: lib\features\dula\presentation\tikbalang_animation_runtime.dart
+LINE: 105
+     103:     TikbalangAnimationState.idle => () {
+     104:         final wave = .5 - (.5 - t).abs();
+>>   105:         return TikbalangMotion(
+     106:           x: direction * (t - .5) * .014,
+     107:           y: -.018 * wave,
+
+FILE: lib\features\dula\presentation\tikbalang_animation_runtime.dart
+LINE: 113
+     111:         );
+     112:       }(),
+>>   113:     TikbalangAnimationState.alert => TikbalangMotion(
+     114:         x: direction * .012,
+     115:         y: -.020,
+
+FILE: lib\features\dula\presentation\tikbalang_animation_runtime.dart
+LINE: 120
+     118:         scaleY: .990,
+     119:       ),
+>>   120:     TikbalangAnimationState.move => () {
+     121:         final stride = t < .5 ? t / .5 : (1 - t) / .5;
+     122:         return TikbalangMotion(
+
+FILE: lib\features\dula\presentation\tikbalang_animation_runtime.dart
+LINE: 122
+     120:     TikbalangAnimationState.move => () {
+     121:         final stride = t < .5 ? t / .5 : (1 - t) / .5;
+>>   122:         return TikbalangMotion(
+     123:           x: direction * (.015 + .025 * t),
+     124:           y: -.050 * stride,
+
+FILE: lib\features\dula\presentation\tikbalang_animation_runtime.dart
+LINE: 130
+     128:         );
+     129:       }(),
+>>   130:     _ => const TikbalangMotion(
+     131:         x: 0,
+     132:         y: 0,
+
+FILE: lib\features\dula\presentation\tikbalang_base_animation_presentation.dart
+LINE: 1
+>>     1: import 'tikbalang_animation_runtime.dart';
+       2: 
+       3: enum TikbalangBaseAnimationState {
+
+FILE: lib\features\dula\presentation\tikbalang_base_animation_presentation.dart
+LINE: 3
+       1: import 'tikbalang_animation_runtime.dart';
+       2: 
+>>     3: enum TikbalangBaseAnimationState {
+       4:   idle,
+       5:   alert,
+
+FILE: lib\features\dula\presentation\tikbalang_base_animation_presentation.dart
+LINE: 9
+       7: }
+       8: 
+>>     9: class TikbalangBaseAnimationContract {
+      10:   const TikbalangBaseAnimationContract({
+      11:     required this.duration,
+
+FILE: lib\features\dula\presentation\tikbalang_base_animation_presentation.dart
+LINE: 10
+       8: 
+       9: class TikbalangBaseAnimationContract {
+>>    10:   const TikbalangBaseAnimationContract({
+      11:     required this.duration,
+      12:   });
+
+FILE: lib\features\dula\presentation\tikbalang_base_animation_presentation.dart
+LINE: 17
+      15: }
+      16: 
+>>    17: const tikbalangBaseAnimationContracts =
+      18:     <TikbalangBaseAnimationState, TikbalangBaseAnimationContract>{
+      19:   TikbalangBaseAnimationState.idle: TikbalangBaseAnimationContract(
+
+FILE: lib\features\dula\presentation\tikbalang_base_animation_presentation.dart
+LINE: 18
+      16: 
+      17: const tikbalangBaseAnimationContracts =
+>>    18:     <TikbalangBaseAnimationState, TikbalangBaseAnimationContract>{
+      19:   TikbalangBaseAnimationState.idle: TikbalangBaseAnimationContract(
+      20:     duration: Duration(milliseconds: 1500),
+
+FILE: lib\features\dula\presentation\tikbalang_base_animation_presentation.dart
+LINE: 19
+      17: const tikbalangBaseAnimationContracts =
+      18:     <TikbalangBaseAnimationState, TikbalangBaseAnimationContract>{
+>>    19:   TikbalangBaseAnimationState.idle: TikbalangBaseAnimationContract(
+      20:     duration: Duration(milliseconds: 1500),
+      21:   ),
+
+FILE: lib\features\dula\presentation\tikbalang_base_animation_presentation.dart
+LINE: 22
+      20:     duration: Duration(milliseconds: 1500),
+      21:   ),
+>>    22:   TikbalangBaseAnimationState.alert: TikbalangBaseAnimationContract(
+      23:     duration: Duration(milliseconds: 720),
+      24:   ),
+
+FILE: lib\features\dula\presentation\tikbalang_base_animation_presentation.dart
+LINE: 25
+      23:     duration: Duration(milliseconds: 720),
+      24:   ),
+>>    25:   TikbalangBaseAnimationState.move: TikbalangBaseAnimationContract(
+      26:     duration: Duration(milliseconds: 980),
+      27:   ),
+
+FILE: lib\features\dula\presentation\tikbalang_base_animation_presentation.dart
+LINE: 30
+      28: };
+      29: 
+>>    30: TikbalangAnimationState _upgrade(TikbalangBaseAnimationState state) =>
+      31:     switch (state) {
+      32:       TikbalangBaseAnimationState.idle => TikbalangAnimationState.idle,
+
+FILE: lib\features\dula\presentation\tikbalang_base_animation_presentation.dart
+LINE: 32
+      30: TikbalangAnimationState _upgrade(TikbalangBaseAnimationState state) =>
+      31:     switch (state) {
+>>    32:       TikbalangBaseAnimationState.idle => TikbalangAnimationState.idle,
+      33:       TikbalangBaseAnimationState.alert => TikbalangAnimationState.alert,
+      34:       TikbalangBaseAnimationState.move => TikbalangAnimationState.move,
+
+FILE: lib\features\dula\presentation\tikbalang_base_animation_presentation.dart
+LINE: 33
+      31:     switch (state) {
+      32:       TikbalangBaseAnimationState.idle => TikbalangAnimationState.idle,
+>>    33:       TikbalangBaseAnimationState.alert => TikbalangAnimationState.alert,
+      34:       TikbalangBaseAnimationState.move => TikbalangAnimationState.move,
+      35:     };
+
+FILE: lib\features\dula\presentation\tikbalang_base_animation_presentation.dart
+LINE: 34
+      32:       TikbalangBaseAnimationState.idle => TikbalangAnimationState.idle,
+      33:       TikbalangBaseAnimationState.alert => TikbalangAnimationState.alert,
+>>    34:       TikbalangBaseAnimationState.move => TikbalangAnimationState.move,
+      35:     };
+      36: 
+
+FILE: lib\features\dula\presentation\tikbalang_base_animation_presentation.dart
+LINE: 37
+      35:     };
+      36: 
+>>    37: String tikbalangBasePoseName(
+      38:   TikbalangBaseAnimationState state,
+      39:   double progress,
+
+FILE: lib\features\dula\presentation\tikbalang_base_animation_presentation.dart
+LINE: 38
+      36: 
+      37: String tikbalangBasePoseName(
+>>    38:   TikbalangBaseAnimationState state,
+      39:   double progress,
+      40: ) =>
+
+FILE: lib\features\dula\presentation\tikbalang_base_animation_presentation.dart
+LINE: 41
+      39:   double progress,
+      40: ) =>
+>>    41:     tikbalangPoseName(_upgrade(state), progress);
+      42: 
+      43: class TikbalangBaseMotion {
+
+FILE: lib\features\dula\presentation\tikbalang_base_animation_presentation.dart
+LINE: 43
+      41:     tikbalangPoseName(_upgrade(state), progress);
+      42: 
+>>    43: class TikbalangBaseMotion {
+      44:   const TikbalangBaseMotion({
+      45:     required this.x,
+
+FILE: lib\features\dula\presentation\tikbalang_base_animation_presentation.dart
+LINE: 44
+      42: 
+      43: class TikbalangBaseMotion {
+>>    44:   const TikbalangBaseMotion({
+      45:     required this.x,
+      46:     required this.y,
+
+FILE: lib\features\dula\presentation\tikbalang_base_animation_presentation.dart
+LINE: 59
+      57: }
+      58: 
+>>    59: TikbalangBaseMotion sampleTikbalangBaseMotion(
+      60:   TikbalangBaseAnimationState state,
+      61:   double progress, {
+
+FILE: lib\features\dula\presentation\tikbalang_base_animation_presentation.dart
+LINE: 60
+      58: 
+      59: TikbalangBaseMotion sampleTikbalangBaseMotion(
+>>    60:   TikbalangBaseAnimationState state,
+      61:   double progress, {
+      62:   required bool facesRight,
+
+FILE: lib\features\dula\presentation\tikbalang_base_animation_presentation.dart
+LINE: 65
+      63:   bool reduceMotion = false,
+      64: }) {
+>>    65:   final motion = sampleTikbalangMotion(
+      66:     _upgrade(state),
+      67:     progress,
+
+FILE: lib\features\dula\presentation\tikbalang_base_animation_presentation.dart
+LINE: 72
+      70:   );
+      71: 
+>>    72:   return TikbalangBaseMotion(
+      73:     x: motion.x,
+      74:     y: motion.y,
+
+FILE: lib\features\home\presentation\tutorial_tray_screen.dart
+LINE: 19
+      17:     'being:duwende': 2,
+      18:     'being:aswang': 1,
+>>    19:     'being:tikbalang': 1,
+      20:     'trap:snare_wire': 1,
+      21:     'power:ipo_ipo': 1,
+
+FILE: lib\features\home\presentation\tutorial_tray_screen.dart
+LINE: 28
+      26:     'being:duwende': 1,
+      27:     'being:aswang': 2,
+>>    28:     'being:tikbalang': 2,
+      29:     'trap:snare_wire': 0,
+      30:     'power:ipo_ipo': 2,
+
+FILE: test\ai_m6_audio_diego_formation_test.dart
+LINE: 34
+      32: void main(){
+      33:   test('Diego builds rusher then Tiyanak then Kapre',()async{
+>>    34:     final summons=['aswang','tikbalang','tiyanak','kapre'].map((id)=>DulaAiAction(kind:DulaAiActionKind.summon,beingId:id,destinationZone:4)).toList();
+      35:     expect((await choose(matchWith([]),summons)).beingId,'aswang');
+      36:     expect((await choose(matchWith([unit('aswang','rush',2)]),summons)).beingId,'tiyanak');
+
+FILE: test\ai_m7_1_order_energy_ipo_difficulty_test.dart
+LINE: 73
+      71:     match.activeBeings.addAll([
+      72:       unit('aswang','enemy-1','player_a',4),
+>>    73:       unit('tikbalang','enemy-2','player_a',4),
+      74:     ]);
+      75:     final decision=await diego().decide(
+
+FILE: test\ai_m7_2_ipo_timing_hud_test.dart
+LINE: 36
+      34:     unit('aswang','diego-lead','player_b',3),
+      35:     unit('aswang','enemy-1','player_a',4),
+>>    36:     unit('tikbalang','enemy-2','player_a',4),
+      37:   ]);
+      38:   return match;
+
+FILE: test\ai_m9_long_match_soak_test.dart
+LINE: 36
+      34:         ruleset:DulaRuleset.allanDeployment,
+      35:         beingTrayQuantities:const {
+>>    36:           'aswang':1,'tikbalang':1,'tiyanak':1,'kapre':1,'sirena':1,
+      37:         },
+      38:         trapTrayQuantities:const {'snare_wire':1,'guardian_veil':1},
+
+FILE: test\animation_m14_1_r12_tikbalang_frame_switching_test.dart
+LINE: 7
+       5: 
+       6: void main() {
+>>     7:   test('R12 compatibility retains changing Tikbalang frame key', () {
+       8:     final source = File(
+       9:       'lib/features/dula/presentation/being_battle_art.dart',
+
+FILE: test\animation_m14_1_r12_tikbalang_frame_switching_test.dart
+LINE: 14
+      12: 
+      13:     expect(
+>>    14:       normalized.contains('ValueKey<String>(tikbalangFrameAsset)'),
+      15:       isTrue,
+      16:     );
+
+FILE: test\animation_m14_1_r12_tikbalang_frame_switching_test.dart
+LINE: 27
+      25:     expect(
+      26:       normalized.contains(
+>>    27:         'tikbalangDedicatedRenderActive?Image.asset(tikbalangFrameAsset',
+      28:       ),
+      29:       isTrue,
+
+FILE: test\animation_m14_1_r12_tikbalang_frame_switching_test.dart
+LINE: 42
+      40:       expect(
+      41:         normalized.contains(
+>>    42:           'tikbalangProductionFrameActive?tikbalangMotion.$field',
+      43:         ),
+      44:         isTrue,
+
+FILE: test\animation_m14_1_r1_tikbalang_legacy_motion_cleanup_test.dart
+LINE: 5
+       3: 
+       4: void main() {
+>>     5:   test('M14.1-R1 renderer has exactly one Tikbalang motion declaration', () {
+       6:     final source = File(
+       7:       'lib/features/dula/presentation/being_battle_art.dart',
+
+FILE: test\animation_m14_1_r1_tikbalang_legacy_motion_cleanup_test.dart
+LINE: 11
+       9: 
+      10:     final declarations = RegExp(
+>>    11:       r'final\s+tikbalangMotion\s*=',
+      12:     ).allMatches(source).length;
+      13: 
+
+FILE: test\animation_m14_1_r1_tikbalang_legacy_motion_cleanup_test.dart
+LINE: 17
+      15:     expect(
+      16:       source,
+>>    17:       contains('final tikbalangMotion = sampleTikbalangMotion('),
+      18:     );
+      19:   });
+
+FILE: test\animation_m14_1_r1_tikbalang_legacy_motion_cleanup_test.dart
+LINE: 26
+      24:     ).readAsStringSync();
+      25: 
+>>    26:     expect(source, isNot(contains('sampleTikbalangBaseMotion(')));
+      27:     expect(source, isNot(contains('tikbalangBaseState')));
+      28:     expect(source, isNot(contains('tikbalangBaseProgress')));
+
+FILE: test\animation_m14_1_r1_tikbalang_legacy_motion_cleanup_test.dart
+LINE: 27
+      25: 
+      26:     expect(source, isNot(contains('sampleTikbalangBaseMotion(')));
+>>    27:     expect(source, isNot(contains('tikbalangBaseState')));
+      28:     expect(source, isNot(contains('tikbalangBaseProgress')));
+      29:   });
+
+FILE: test\animation_m14_1_r1_tikbalang_legacy_motion_cleanup_test.dart
+LINE: 28
+      26:     expect(source, isNot(contains('sampleTikbalangBaseMotion(')));
+      27:     expect(source, isNot(contains('tikbalangBaseState')));
+>>    28:     expect(source, isNot(contains('tikbalangBaseProgress')));
+      29:   });
+      30: 
+
+FILE: test\animation_m14_1_r1_tikbalang_legacy_motion_cleanup_test.dart
+LINE: 31
+      29:   });
+      30: 
+>>    31:   test('M14.1 reconstructed Tikbalang state machine remains active', () {
+      32:     final source = File(
+      33:       'lib/features/dula/presentation/being_battle_art.dart',
+
+FILE: test\animation_m14_1_r1_tikbalang_legacy_motion_cleanup_test.dart
+LINE: 36
+      34:     ).readAsStringSync();
+      35: 
+>>    36:     expect(source, contains('final tikbalangState ='));
+      37:     expect(source, contains('final tikbalangProgress ='));
+      38:     expect(
+
+FILE: test\animation_m14_1_r1_tikbalang_legacy_motion_cleanup_test.dart
+LINE: 37
+      35: 
+      36:     expect(source, contains('final tikbalangState ='));
+>>    37:     expect(source, contains('final tikbalangProgress ='));
+      38:     expect(
+      39:       source,
+
+FILE: test\animation_m14_1_r1_tikbalang_legacy_motion_cleanup_test.dart
+LINE: 40
+      38:     expect(
+      39:       source,
+>>    40:       contains('tikbalangUsesProductionBaseFrame(tikbalangState)'),
+      41:     );
+      42:     expect(source, contains('tikbalangPoseName('));
+
+FILE: test\animation_m14_1_r1_tikbalang_legacy_motion_cleanup_test.dart
+LINE: 42
+      40:       contains('tikbalangUsesProductionBaseFrame(tikbalangState)'),
+      41:     );
+>>    42:     expect(source, contains('tikbalangPoseName('));
+      43:   });
+      44: 
+
+FILE: test\animation_m14_1_r2a_r1_tikbalang_web_asset_manifest_test.dart
+LINE: 5
+       3: 
+       4: void main() {
+>>     5:   test('R2A-R1 pubspec explicitly declares Tikbalang production atlas', () {
+       6:     final pubspec = File('pubspec.yaml').readAsStringSync();
+       7: 
+
+FILE: test\animation_m14_1_r2a_r1_tikbalang_web_asset_manifest_test.dart
+LINE: 10
+       8:     expect(
+       9:       pubspec,
+>>    10:       contains('assets/beings/tikbalang_production_atlas/'),
+      11:     );
+      12:   });
+
+FILE: test\animation_m14_1_r2a_r1_tikbalang_web_asset_manifest_test.dart
+LINE: 14
+      12:   });
+      13: 
+>>    14:   test('R2A-R1 Tikbalang production atlas contains all 14 required PNGs', () {
+      15:     const root = 'assets/beings/tikbalang_production_atlas';
+      16:     const poses = <String>[
+
+FILE: test\animation_m14_1_r2a_r1_tikbalang_web_asset_manifest_test.dart
+LINE: 15
+      13: 
+      14:   test('R2A-R1 Tikbalang production atlas contains all 14 required PNGs', () {
+>>    15:     const root = 'assets/beings/tikbalang_production_atlas';
+      16:     const poses = <String>[
+      17:       'idle_1',
+
+FILE: test\animation_m14_1_r2a_r1_tikbalang_web_asset_manifest_test.dart
+LINE: 28
+      26:     for (final direction in <String>['right', 'left']) {
+      27:       for (final pose in poses) {
+>>    28:         final path = '$root/tikbalang_${direction}_$pose.png';
+      29:         expect(
+      30:           File(path).existsSync(),
+
+FILE: test\animation_m14_1_r2a_r1_tikbalang_web_asset_manifest_test.dart
+LINE: 32
+      30:           File(path).existsSync(),
+      31:           isTrue,
+>>    32:           reason: 'Missing required Tikbalang asset: $path',
+      33:         );
+      34:       }
+
+FILE: test\animation_m14_1_r2b_r3_tikbalang_initial_frame_lock_test.dart
+LINE: 7
+       5: 
+       6: void main() {
+>>     7:   test('R2B-R3 Tikbalang owns image rendering for every state', () {
+       8:     final source = File(
+       9:       'lib/features/dula/presentation/being_battle_art.dart',
+
+FILE: test\animation_m14_1_r2b_r3_tikbalang_initial_frame_lock_test.dart
+LINE: 14
+      12: 
+      13:     expect(
+>>    14:       normalized.contains('finaltikbalangDedicatedRenderActive=isTikbalang;'),
+      15:       isTrue,
+      16:     );
+
+FILE: test\animation_m14_1_r2b_r3_tikbalang_initial_frame_lock_test.dart
+LINE: 19
+      17:     expect(
+      18:       normalized.contains(
+>>    19:         'tikbalangDedicatedRenderActive?Image.asset(tikbalangFrameAsset',
+      20:       ),
+      21:       isTrue,
+
+FILE: test\animation_m14_1_r2b_r3_tikbalang_initial_frame_lock_test.dart
+LINE: 32
+      30: 
+      31:     expect(
+>>    32:       normalized.contains("TikbalangAnimationState.summon=>'idle_1'"),
+      33:       isTrue,
+      34:     );
+
+FILE: test\animation_m14_1_r2b_r3_tikbalang_initial_frame_lock_test.dart
+LINE: 35
+      33:       isTrue,
+      34:     );
+>>    35:     expect(source, contains('tikbalangFallbackAsset'));
+      36:     expect(
+      37:       source,
+
+FILE: test\animation_m14_1_r2b_r3_tikbalang_initial_frame_lock_test.dart
+LINE: 38
+      36:     expect(
+      37:       source,
+>>    38:       contains("'tikbalang_\${tikbalangFrameDirection}_idle_1.png'"),
+      39:     );
+      40:   });
+
+FILE: test\animation_m14_1_r2b_r3_tikbalang_initial_frame_lock_test.dart
+LINE: 51
+      49:       expect(
+      50:         normalized.contains(
+>>    51:           'tikbalangProductionFrameActive?tikbalangMotion.$field',
+      52:         ),
+      53:         isTrue,
+
+FILE: test\animation_m14_1_r2b_r3_tikbalang_initial_frame_lock_test.dart
+LINE: 57
+      55:       expect(
+      56:         normalized.contains(
+>>    57:           'tikbalangDedicatedRenderActive?tikbalangMotion.$field',
+      58:         ),
+      59:         isFalse,
+
+FILE: test\animation_m14_1_r4_tikbalang_routing_repair_test.dart
+LINE: 7
+       5: 
+       6: void main() {
+>>     7:   test('R4 compatibility follows dedicated Tikbalang image routing', () {
+       8:     final source = File(
+       9:       'lib/features/dula/presentation/being_battle_art.dart',
+
+FILE: test\animation_m14_1_r4_tikbalang_routing_repair_test.dart
+LINE: 13
+      11:     final normalized = compact(source);
+      12: 
+>>    13:     expect(source, contains('tikbalangFrameAsset'));
+      14:     expect(
+      15:       normalized.contains(
+
+FILE: test\animation_m14_1_r4_tikbalang_routing_repair_test.dart
+LINE: 16
+      14:     expect(
+      15:       normalized.contains(
+>>    16:         'tikbalangDedicatedRenderActive?Image.asset(tikbalangFrameAsset',
+      17:       ),
+      18:       isTrue,
+
+FILE: test\animation_m14_1_r4_tikbalang_routing_repair_test.dart
+LINE: 22
+      20:     expect(
+      21:       normalized.contains(
+>>    22:         'ValueKey<String>(tikbalangFrameAsset)',
+      23:       ),
+      24:       isTrue,
+
+FILE: test\animation_m14_1_r4_tikbalang_routing_repair_test.dart
+LINE: 43
+      41:       expect(
+      42:         normalized.contains(
+>>    43:           'tikbalangProductionFrameActive?tikbalangMotion.$field',
+      44:         ),
+      45:         isTrue,
+
+FILE: test\animation_m14_1_r4_tikbalang_routing_repair_test.dart
+LINE: 46
+      44:         ),
+      45:         isTrue,
+>>    46:         reason: 'Missing Tikbalang production motion gate: $field',
+      47:       );
+      48:     }
+
+FILE: test\animation_m14_1_r5_tikbalang_canonical_fix_test.dart
+LINE: 7
+       5: 
+       6: void main() {
+>>     7:   test('R5 compatibility keeps Tikbalang visible with production fallback', () {
+       8:     final source = File(
+       9:       'lib/features/dula/presentation/being_battle_art.dart',
+
+FILE: test\animation_m14_1_r5_tikbalang_canonical_fix_test.dart
+LINE: 13
+      11:     final normalized = compact(source);
+      12: 
+>>    13:     expect(source, contains('sampleTikbalangMotion('));
+      14:     expect(source, isNot(contains('sampleTikbalangBaseMotion(')));
+      15:     expect(source, contains('tikbalangFallbackAsset'));
+
+FILE: test\animation_m14_1_r5_tikbalang_canonical_fix_test.dart
+LINE: 14
+      12: 
+      13:     expect(source, contains('sampleTikbalangMotion('));
+>>    14:     expect(source, isNot(contains('sampleTikbalangBaseMotion(')));
+      15:     expect(source, contains('tikbalangFallbackAsset'));
+      16:     expect(
+
+FILE: test\animation_m14_1_r5_tikbalang_canonical_fix_test.dart
+LINE: 15
+      13:     expect(source, contains('sampleTikbalangMotion('));
+      14:     expect(source, isNot(contains('sampleTikbalangBaseMotion(')));
+>>    15:     expect(source, contains('tikbalangFallbackAsset'));
+      16:     expect(
+      17:       normalized.contains(
+
+FILE: test\animation_m14_1_r5_tikbalang_canonical_fix_test.dart
+LINE: 18
+      16:     expect(
+      17:       normalized.contains(
+>>    18:         'tikbalangDedicatedRenderActive?Image.asset(tikbalangFrameAsset',
+      19:       ),
+      20:       isTrue,
+
+FILE: test\animation_m14_1_r5_tikbalang_canonical_fix_test.dart
+LINE: 24
+      22:   });
+      23: 
+>>    24:   test('R5 compatibility uses frame-specific Tikbalang key', () {
+      25:     final source = File(
+      26:       'lib/features/dula/presentation/being_battle_art.dart',
+
+FILE: test\animation_m14_1_r5_tikbalang_canonical_fix_test.dart
+LINE: 31
+      29: 
+      30:     expect(
+>>    31:       normalized.contains('ValueKey<String>(tikbalangFrameAsset)'),
+      32:       isTrue,
+      33:     );
+
+FILE: test\animation_m14_1_r8_tikbalang_generated_pngs_test.dart
+LINE: 5
+       3: 
+       4: void main() {
+>>     5:   const root = 'assets/beings/tikbalang_production_atlas';
+       6:   const stages = <String>[
+       7:     'idle_1',
+
+FILE: test\animation_m14_1_r8_tikbalang_generated_pngs_test.dart
+LINE: 16
+      14:   ];
+      15: 
+>>    16:   test('R8 installs generated Tikbalang atlas frames for both directions', () {
+      17:     for (final direction in <String>['right', 'left']) {
+      18:       for (final stage in stages) {
+
+FILE: test\animation_m14_1_r8_tikbalang_generated_pngs_test.dart
+LINE: 19
+      17:     for (final direction in <String>['right', 'left']) {
+      18:       for (final stage in stages) {
+>>    19:         final file = File('$root/tikbalang_${direction}_$stage.png');
+      20:         expect(file.existsSync(), isTrue, reason: 'Missing $direction $stage');
+      21:       }
+
+FILE: test\animation_m14_1_r8_tikbalang_generated_pngs_test.dart
+LINE: 25
+      23:   });
+      24: 
+>>    25:   test('renderer still references Tikbalang production routing', () {
+      26:     final source = File(
+      27:       'lib/features/dula/presentation/being_battle_art.dart',
+
+FILE: test\animation_m14_1_r8_tikbalang_generated_pngs_test.dart
+LINE: 30
+      28:     ).readAsStringSync();
+      29: 
+>>    30:     expect(source, contains('tikbalangProductionFrameActive'));
+      31:     expect(source, contains('tikbalangFrameAsset'));
+      32:   });
+
+FILE: test\animation_m14_1_r8_tikbalang_generated_pngs_test.dart
+LINE: 31
+      29: 
+      30:     expect(source, contains('tikbalangProductionFrameActive'));
+>>    31:     expect(source, contains('tikbalangFrameAsset'));
+      32:   });
+      33: }
+
+FILE: test\animation_m14_1_tikbalang_idle_alert_move_test.dart
+LINE: 3
+       1: import 'dart:io';
+       2: import 'package:flutter_test/flutter_test.dart';
+>>     3: import 'package:pisonet_adventures/features/dula/presentation/tikbalang_animation_runtime.dart';
+       4: 
+       5: String compact(String value) => value.replaceAll(RegExp(r'\s+'), '');
+
+FILE: test\animation_m14_1_tikbalang_idle_alert_move_test.dart
+LINE: 8
+       6: 
+       7: void main() {
+>>     8:   test('Tikbalang runtime resolves Idle Alert Move production poses', () {
+       9:     expect(tikbalangPoseName(TikbalangAnimationState.idle, .10), 'idle_1');
+      10:     expect(tikbalangPoseName(TikbalangAnimationState.idle, .50), 'idle_2');
+
+FILE: test\animation_m14_1_tikbalang_idle_alert_move_test.dart
+LINE: 9
+       7: void main() {
+       8:   test('Tikbalang runtime resolves Idle Alert Move production poses', () {
+>>     9:     expect(tikbalangPoseName(TikbalangAnimationState.idle, .10), 'idle_1');
+      10:     expect(tikbalangPoseName(TikbalangAnimationState.idle, .50), 'idle_2');
+      11:     expect(tikbalangPoseName(TikbalangAnimationState.idle, .90), 'idle_3');
+
+FILE: test\animation_m14_1_tikbalang_idle_alert_move_test.dart
+LINE: 10
+       8:   test('Tikbalang runtime resolves Idle Alert Move production poses', () {
+       9:     expect(tikbalangPoseName(TikbalangAnimationState.idle, .10), 'idle_1');
+>>    10:     expect(tikbalangPoseName(TikbalangAnimationState.idle, .50), 'idle_2');
+      11:     expect(tikbalangPoseName(TikbalangAnimationState.idle, .90), 'idle_3');
+      12:     expect(tikbalangPoseName(TikbalangAnimationState.alert, .50), 'alert');
+
+FILE: test\animation_m14_1_tikbalang_idle_alert_move_test.dart
+LINE: 11
+       9:     expect(tikbalangPoseName(TikbalangAnimationState.idle, .10), 'idle_1');
+      10:     expect(tikbalangPoseName(TikbalangAnimationState.idle, .50), 'idle_2');
+>>    11:     expect(tikbalangPoseName(TikbalangAnimationState.idle, .90), 'idle_3');
+      12:     expect(tikbalangPoseName(TikbalangAnimationState.alert, .50), 'alert');
+      13:     expect(tikbalangPoseName(TikbalangAnimationState.move, .10), 'move_1');
+
+FILE: test\animation_m14_1_tikbalang_idle_alert_move_test.dart
+LINE: 12
+      10:     expect(tikbalangPoseName(TikbalangAnimationState.idle, .50), 'idle_2');
+      11:     expect(tikbalangPoseName(TikbalangAnimationState.idle, .90), 'idle_3');
+>>    12:     expect(tikbalangPoseName(TikbalangAnimationState.alert, .50), 'alert');
+      13:     expect(tikbalangPoseName(TikbalangAnimationState.move, .10), 'move_1');
+      14:     expect(tikbalangPoseName(TikbalangAnimationState.move, .50), 'move_2');
+
+FILE: test\animation_m14_1_tikbalang_idle_alert_move_test.dart
+LINE: 13
+      11:     expect(tikbalangPoseName(TikbalangAnimationState.idle, .90), 'idle_3');
+      12:     expect(tikbalangPoseName(TikbalangAnimationState.alert, .50), 'alert');
+>>    13:     expect(tikbalangPoseName(TikbalangAnimationState.move, .10), 'move_1');
+      14:     expect(tikbalangPoseName(TikbalangAnimationState.move, .50), 'move_2');
+      15:     expect(tikbalangPoseName(TikbalangAnimationState.move, .90), 'move_3');
+
+FILE: test\animation_m14_1_tikbalang_idle_alert_move_test.dart
+LINE: 14
+      12:     expect(tikbalangPoseName(TikbalangAnimationState.alert, .50), 'alert');
+      13:     expect(tikbalangPoseName(TikbalangAnimationState.move, .10), 'move_1');
+>>    14:     expect(tikbalangPoseName(TikbalangAnimationState.move, .50), 'move_2');
+      15:     expect(tikbalangPoseName(TikbalangAnimationState.move, .90), 'move_3');
+      16:   });
+
+FILE: test\animation_m14_1_tikbalang_idle_alert_move_test.dart
+LINE: 15
+      13:     expect(tikbalangPoseName(TikbalangAnimationState.move, .10), 'move_1');
+      14:     expect(tikbalangPoseName(TikbalangAnimationState.move, .50), 'move_2');
+>>    15:     expect(tikbalangPoseName(TikbalangAnimationState.move, .90), 'move_3');
+      16:   });
+      17: 
+
+FILE: test\animation_m14_1_tikbalang_idle_alert_move_test.dart
+LINE: 18
+      16:   });
+      17: 
+>>    18:   test('renderer uses reconstructed dedicated Tikbalang routing', () {
+      19:     final source = File(
+      20:       'lib/features/dula/presentation/being_battle_art.dart',
+
+FILE: test\animation_m14_1_tikbalang_idle_alert_move_test.dart
+LINE: 24
+      22:     final normalized = compact(source);
+      23: 
+>>    24:     expect(source, contains("import 'tikbalang_animation_runtime.dart';"));
+      25:     expect(
+      26:       source,
+
+FILE: test\animation_m14_1_tikbalang_idle_alert_move_test.dart
+LINE: 27
+      25:     expect(
+      26:       source,
+>>    27:       isNot(contains("import 'tikbalang_base_animation_presentation.dart';")),
+      28:     );
+      29:     expect(source, contains('final tikbalangState ='));
+
+FILE: test\animation_m14_1_tikbalang_idle_alert_move_test.dart
+LINE: 29
+      27:       isNot(contains("import 'tikbalang_base_animation_presentation.dart';")),
+      28:     );
+>>    29:     expect(source, contains('final tikbalangState ='));
+      30:     expect(source, contains('final tikbalangProgress ='));
+      31:     expect(source, contains('sampleTikbalangMotion('));
+
+FILE: test\animation_m14_1_tikbalang_idle_alert_move_test.dart
+LINE: 30
+      28:     );
+      29:     expect(source, contains('final tikbalangState ='));
+>>    30:     expect(source, contains('final tikbalangProgress ='));
+      31:     expect(source, contains('sampleTikbalangMotion('));
+      32: 
+
+FILE: test\animation_m14_1_tikbalang_idle_alert_move_test.dart
+LINE: 31
+      29:     expect(source, contains('final tikbalangState ='));
+      30:     expect(source, contains('final tikbalangProgress ='));
+>>    31:     expect(source, contains('sampleTikbalangMotion('));
+      32: 
+      33:     expect(
+
+FILE: test\animation_m14_1_tikbalang_idle_alert_move_test.dart
+LINE: 35
+      33:     expect(
+      34:       normalized.contains(
+>>    35:         'tikbalangDedicatedRenderActive?Image.asset(tikbalangFrameAsset',
+      36:       ),
+      37:       isTrue,
+
+FILE: test\animation_m14_1_tikbalang_idle_alert_move_test.dart
+LINE: 50
+      48:       expect(
+      49:         normalized.contains(
+>>    50:           'tikbalangProductionFrameActive?tikbalangMotion.$field',
+      51:         ),
+      52:         isTrue,
+
+FILE: test\animation_m14_1_tikbalang_runtime_reconstruction_test.dart
+LINE: 3
+       1: import 'dart:io';
+       2: import 'package:flutter_test/flutter_test.dart';
+>>     3: import 'package:pisonet_adventures/features/dula/presentation/tikbalang_animation_runtime.dart';
+       4: 
+       5: String compact(String value) =>
+
+FILE: test\animation_m14_1_tikbalang_runtime_reconstruction_test.dart
+LINE: 9
+       7: 
+       8: void main() {
+>>     9:   test('M14.1 Tikbalang runtime defines complete production state model', () {
+      10:     expect(
+      11:       TikbalangAnimationState.values,
+
+FILE: test\animation_m14_1_tikbalang_runtime_reconstruction_test.dart
+LINE: 11
+       9:   test('M14.1 Tikbalang runtime defines complete production state model', () {
+      10:     expect(
+>>    11:       TikbalangAnimationState.values,
+      12:       containsAll(<TikbalangAnimationState>[
+      13:         TikbalangAnimationState.idle,
+
+FILE: test\animation_m14_1_tikbalang_runtime_reconstruction_test.dart
+LINE: 12
+      10:     expect(
+      11:       TikbalangAnimationState.values,
+>>    12:       containsAll(<TikbalangAnimationState>[
+      13:         TikbalangAnimationState.idle,
+      14:         TikbalangAnimationState.alert,
+
+FILE: test\animation_m14_1_tikbalang_runtime_reconstruction_test.dart
+LINE: 13
+      11:       TikbalangAnimationState.values,
+      12:       containsAll(<TikbalangAnimationState>[
+>>    13:         TikbalangAnimationState.idle,
+      14:         TikbalangAnimationState.alert,
+      15:         TikbalangAnimationState.move,
+
+FILE: test\animation_m14_1_tikbalang_runtime_reconstruction_test.dart
+LINE: 14
+      12:       containsAll(<TikbalangAnimationState>[
+      13:         TikbalangAnimationState.idle,
+>>    14:         TikbalangAnimationState.alert,
+      15:         TikbalangAnimationState.move,
+      16:         TikbalangAnimationState.attack1,
+
+FILE: test\animation_m14_1_tikbalang_runtime_reconstruction_test.dart
+LINE: 15
+      13:         TikbalangAnimationState.idle,
+      14:         TikbalangAnimationState.alert,
+>>    15:         TikbalangAnimationState.move,
+      16:         TikbalangAnimationState.attack1,
+      17:         TikbalangAnimationState.attack2,
+
+FILE: test\animation_m14_1_tikbalang_runtime_reconstruction_test.dart
+LINE: 16
+      14:         TikbalangAnimationState.alert,
+      15:         TikbalangAnimationState.move,
+>>    16:         TikbalangAnimationState.attack1,
+      17:         TikbalangAnimationState.attack2,
+      18:         TikbalangAnimationState.special,
+
+FILE: test\animation_m14_1_tikbalang_runtime_reconstruction_test.dart
+LINE: 17
+      15:         TikbalangAnimationState.move,
+      16:         TikbalangAnimationState.attack1,
+>>    17:         TikbalangAnimationState.attack2,
+      18:         TikbalangAnimationState.special,
+      19:         TikbalangAnimationState.hit,
+
+FILE: test\animation_m14_1_tikbalang_runtime_reconstruction_test.dart
+LINE: 18
+      16:         TikbalangAnimationState.attack1,
+      17:         TikbalangAnimationState.attack2,
+>>    18:         TikbalangAnimationState.special,
+      19:         TikbalangAnimationState.hit,
+      20:         TikbalangAnimationState.summon,
+
+FILE: test\animation_m14_1_tikbalang_runtime_reconstruction_test.dart
+LINE: 19
+      17:         TikbalangAnimationState.attack2,
+      18:         TikbalangAnimationState.special,
+>>    19:         TikbalangAnimationState.hit,
+      20:         TikbalangAnimationState.summon,
+      21:         TikbalangAnimationState.defeat,
+
+FILE: test\animation_m14_1_tikbalang_runtime_reconstruction_test.dart
+LINE: 20
+      18:         TikbalangAnimationState.special,
+      19:         TikbalangAnimationState.hit,
+>>    20:         TikbalangAnimationState.summon,
+      21:         TikbalangAnimationState.defeat,
+      22:         TikbalangAnimationState.victory,
+
+FILE: test\animation_m14_1_tikbalang_runtime_reconstruction_test.dart
+LINE: 21
+      19:         TikbalangAnimationState.hit,
+      20:         TikbalangAnimationState.summon,
+>>    21:         TikbalangAnimationState.defeat,
+      22:         TikbalangAnimationState.victory,
+      23:       ]),
+
+FILE: test\animation_m14_1_tikbalang_runtime_reconstruction_test.dart
+LINE: 22
+      20:         TikbalangAnimationState.summon,
+      21:         TikbalangAnimationState.defeat,
+>>    22:         TikbalangAnimationState.victory,
+      23:       ]),
+      24:     );
+
+FILE: test\animation_m14_1_tikbalang_runtime_reconstruction_test.dart
+LINE: 29
+      27:   test('only Idle Alert Move own production base frames in M14.1', () {
+      28:     expect(
+>>    29:       tikbalangUsesProductionBaseFrame(TikbalangAnimationState.idle),
+      30:       isTrue,
+      31:     );
+
+FILE: test\animation_m14_1_tikbalang_runtime_reconstruction_test.dart
+LINE: 33
+      31:     );
+      32:     expect(
+>>    33:       tikbalangUsesProductionBaseFrame(TikbalangAnimationState.alert),
+      34:       isTrue,
+      35:     );
+
+FILE: test\animation_m14_1_tikbalang_runtime_reconstruction_test.dart
+LINE: 37
+      35:     );
+      36:     expect(
+>>    37:       tikbalangUsesProductionBaseFrame(TikbalangAnimationState.move),
+      38:       isTrue,
+      39:     );
+
+FILE: test\animation_m14_1_tikbalang_runtime_reconstruction_test.dart
+LINE: 41
+      39:     );
+      40: 
+>>    41:     for (final state in <TikbalangAnimationState>[
+      42:       TikbalangAnimationState.attack1,
+      43:       TikbalangAnimationState.attack2,
+
+FILE: test\animation_m14_1_tikbalang_runtime_reconstruction_test.dart
+LINE: 42
+      40: 
+      41:     for (final state in <TikbalangAnimationState>[
+>>    42:       TikbalangAnimationState.attack1,
+      43:       TikbalangAnimationState.attack2,
+      44:       TikbalangAnimationState.special,
+
+FILE: test\animation_m14_1_tikbalang_runtime_reconstruction_test.dart
+LINE: 43
+      41:     for (final state in <TikbalangAnimationState>[
+      42:       TikbalangAnimationState.attack1,
+>>    43:       TikbalangAnimationState.attack2,
+      44:       TikbalangAnimationState.special,
+      45:       TikbalangAnimationState.hit,
+
+FILE: test\animation_m14_1_tikbalang_runtime_reconstruction_test.dart
+LINE: 44
+      42:       TikbalangAnimationState.attack1,
+      43:       TikbalangAnimationState.attack2,
+>>    44:       TikbalangAnimationState.special,
+      45:       TikbalangAnimationState.hit,
+      46:       TikbalangAnimationState.summon,
+
+FILE: test\animation_m14_1_tikbalang_runtime_reconstruction_test.dart
+LINE: 45
+      43:       TikbalangAnimationState.attack2,
+      44:       TikbalangAnimationState.special,
+>>    45:       TikbalangAnimationState.hit,
+      46:       TikbalangAnimationState.summon,
+      47:       TikbalangAnimationState.defeat,
+
+FILE: test\animation_m14_1_tikbalang_runtime_reconstruction_test.dart
+LINE: 46
+      44:       TikbalangAnimationState.special,
+      45:       TikbalangAnimationState.hit,
+>>    46:       TikbalangAnimationState.summon,
+      47:       TikbalangAnimationState.defeat,
+      48:       TikbalangAnimationState.victory,
+
+FILE: test\animation_m14_1_tikbalang_runtime_reconstruction_test.dart
+LINE: 47
+      45:       TikbalangAnimationState.hit,
+      46:       TikbalangAnimationState.summon,
+>>    47:       TikbalangAnimationState.defeat,
+      48:       TikbalangAnimationState.victory,
+      49:     ]) {
+
+FILE: test\animation_m14_1_tikbalang_runtime_reconstruction_test.dart
+LINE: 48
+      46:       TikbalangAnimationState.summon,
+      47:       TikbalangAnimationState.defeat,
+>>    48:       TikbalangAnimationState.victory,
+      49:     ]) {
+      50:       expect(
+
+FILE: test\animation_m14_1_tikbalang_runtime_reconstruction_test.dart
+LINE: 51
+      49:     ]) {
+      50:       expect(
+>>    51:         tikbalangUsesProductionBaseFrame(state),
+      52:         isFalse,
+      53:         reason: '$state must keep legacy/current presentation until its milestone',
+
+FILE: test\animation_m14_1_tikbalang_runtime_reconstruction_test.dart
+LINE: 58
+      56:   });
+      57: 
+>>    58:   test('renderer has one Tikbalang state/progress foundation', () {
+      59:     final source = File(
+      60:       'lib/features/dula/presentation/being_battle_art.dart',
+
+FILE: test\animation_m14_1_tikbalang_runtime_reconstruction_test.dart
+LINE: 65
+      63: 
+      64:     expect(
+>>    65:       normalized.contains('finaltikbalangState=widget.defeated'),
+      66:       isTrue,
+      67:     );
+
+FILE: test\animation_m14_1_tikbalang_runtime_reconstruction_test.dart
+LINE: 69
+      67:     );
+      68:     expect(
+>>    69:       normalized.contains('finaltikbalangProgress=switch(tikbalangState)'),
+      70:       isTrue,
+      71:     );
+
+FILE: test\animation_m14_1_tikbalang_runtime_reconstruction_test.dart
+LINE: 74
+      72:     expect(
+      73:       normalized.contains(
+>>    74:         'tikbalangUsesProductionBaseFrame(tikbalangState)',
+      75:       ),
+      76:       isTrue,
+
+FILE: test\animation_m14_1_tikbalang_runtime_reconstruction_test.dart
+LINE: 78
+      76:       isTrue,
+      77:     );
+>>    78:     expect(source.contains('TikbalangBaseAnimationState'), isFalse);
+      79:   });
+      80: 
+
+FILE: test\animation_m14_1_tikbalang_runtime_reconstruction_test.dart
+LINE: 81
+      79:   });
+      80: 
+>>    81:   test('Tikbalang base motion does not leak into non-base states', () {
+      82:     final source = File(
+      83:       'lib/features/dula/presentation/being_battle_art.dart',
+
+FILE: test\animation_m14_1_tikbalang_runtime_reconstruction_test.dart
+LINE: 96
+      94:       expect(
+      95:         normalized.contains(
+>>    96:           'tikbalangProductionFrameActive?tikbalangMotion.$field',
+      97:         ),
+      98:         isTrue,
+
+FILE: test\animation_m14_1_tikbalang_runtime_reconstruction_test.dart
+LINE: 99
+      97:         ),
+      98:         isTrue,
+>>    99:         reason: 'Tikbalang $field must be gated by production base state',
+     100:       );
+     101:     }
+
+FILE: test\animation_m1_professional_shared_runtime_foundation_test.dart
+LINE: 12
+      10:       'sirena': .82,
+      11:       'manananggal': .88,
+>>    12:       'tikbalang': .95,
+      13:       'kapre': 1,
+      14:     };
+
+FILE: test\b2_33_battle_tray_approved_coin_artwork_test.dart
+LINE: 23
+      21:     for (final id in <String>[
+      22:       'aswang',
+>>    23:       'tikbalang',
+      24:       'kapre',
+      25:       'manananggal',
+
+FILE: test\b2_37_1_real_coin_asset_presentation_fix_test.dart
+LINE: 20
+      18:   test('B2.37.1 retains all nine real coin files', () {
+      19:     const ids = [
+>>    20:       'aswang','tikbalang','kapre','manananggal','duwende','sirena',
+      21:       'snare_wire','guardian_veil','ipo_ipo',
+      22:     ];
+
+FILE: test\b2_37_2_real_asset_regression_alignment_test.dart
+LINE: 6
+       4: void main() {
+       5:   const ids = [
+>>     6:     'aswang','tikbalang','kapre','manananggal','duwende','sirena',
+       7:     'snare_wire','guardian_veil','ipo_ipo',
+       8:   ];
+
+FILE: test\b2_37_real_coin_assets_test.dart
+LINE: 24
+      22:     for (final id in <String>[
+      23:       'aswang',
+>>    24:       'tikbalang',
+      25:       'kapre',
+      26:       'manananggal',
+
+FILE: test\b2_38_2_new_court_battle_tray_real_asset_test.dart
+LINE: 14
+      12:     expect(source.contains('CoinArt(coinKey:coin.coinKey)'), isTrue);
+      13:     expect(source.contains("coinKey:'being:aswang'"), isTrue);
+>>    14:     expect(source.contains("coinKey:'being:tikbalang'"), isTrue);
+      15:     expect(source.contains("coinKey:'being:kapre'"), isTrue);
+      16:     expect(source.contains("coinKey:'being:manananggal'"), isTrue);
+
+FILE: test\b2_38_unified_real_coin_artwork_test.dart
+LINE: 23
+      21:   test('B2.38 retains all nine approved real coin assets', () {
+      22:     const ids = [
+>>    23:       'aswang','tikbalang','kapre','manananggal','duwende','sirena',
+      24:       'snare_wire','guardian_veil','ipo_ipo',
+      25:     ];
+
+FILE: test\b2_39_action_figure_summon_combat_presentation_test.dart
+LINE: 9
+       7:     for (final id in <String>[
+       8:       'aswang',
+>>     9:       'tikbalang',
+      10:       'kapre',
+      11:       'manananggal',
+
+FILE: test\b2_56_summon_affinity_tray_contract_test.dart
+LINE: 30
+      28:     for (final token in [
+      29:       "'being:aswang': 2", "'being:duwende': 2", "'being:sirena': 1",
+>>    30:       "'being:manananggal': 1", "'being:tikbalang': 1", "'being:kapre': 1",
+      31:       "'trap:snare_wire': 2", "'power:ipo_ipo': 1", "'trap:guardian_veil': 1",
+      32:     ]) { expect(s.contains(token), isTrue, reason: token); }
+
+FILE: test\b2_70_runtime_court_affinity_resolution_test.dart
+LINE: 29
+      27:   test('Davao affinity follows environment data rather than zone index',(){
+      28:     final match=DulaMatchController(courtDefinition:CourtRegistry.davaoCourt02);
+>>    29:     expect(match.beingHasZoneAffinity(unit('tikbalang',0)),isTrue); // Tropical Rainforest
+      30:     expect(match.beingHasZoneAffinity(unit('tikbalang',1)),isFalse); // Settlement
+      31:     expect(match.beingHasZoneAffinity(unit('aswang',1)),isTrue); // Settlement
+
+FILE: test\b2_70_runtime_court_affinity_resolution_test.dart
+LINE: 30
+      28:     final match=DulaMatchController(courtDefinition:CourtRegistry.davaoCourt02);
+      29:     expect(match.beingHasZoneAffinity(unit('tikbalang',0)),isTrue); // Tropical Rainforest
+>>    30:     expect(match.beingHasZoneAffinity(unit('tikbalang',1)),isFalse); // Settlement
+      31:     expect(match.beingHasZoneAffinity(unit('aswang',1)),isTrue); // Settlement
+      32:     expect(match.beingHasZoneAffinity(unit('sirena',2)),isTrue); // Mountain Lake
+
+FILE: test\b2_78_extensible_multi_affinity_system_test.dart
+LINE: 54
+      52:       },
+      53:     );
+>>    54:     final tikbalang=prototypeBeings.firstWhere((being)=>being.id=='tikbalang');
+      55:     final aswang=prototypeBeings.firstWhere((being)=>being.id=='aswang');
+      56:     expect(DudayAffinityResolver.matches(being:tikbalang,zone:zone),isTrue);
+
+FILE: test\b2_78_extensible_multi_affinity_system_test.dart
+LINE: 56
+      54:     final tikbalang=prototypeBeings.firstWhere((being)=>being.id=='tikbalang');
+      55:     final aswang=prototypeBeings.firstWhere((being)=>being.id=='aswang');
+>>    56:     expect(DudayAffinityResolver.matches(being:tikbalang,zone:zone),isTrue);
+      57:     expect(DudayAffinityResolver.matches(
+      58:       being:affinityBeing('mountain',AffinityType.mountain),zone:zone),isTrue);
+
+FILE: test\combat_m19_manananggal_lower_forced_movement_contract_test.dart
+LINE: 66
+      64:   test('Sipa can knock the stationary Lower Body back', () {
+      65:     final controller = match();
+>>    66:     final tikbalangHex = HexEngagementRules.globalHexAt(1, 3);
+      67:     final lowerHex = HexEngagementRules.globalHexAt(1, 4);
+      68:     final tikbalang = unit('tikbalang', 'player_a', 'tikbalang', tikbalangHex);
+
+FILE: test\combat_m19_manananggal_lower_forced_movement_contract_test.dart
+LINE: 68
+      66:     final tikbalangHex = HexEngagementRules.globalHexAt(1, 3);
+      67:     final lowerHex = HexEngagementRules.globalHexAt(1, 4);
+>>    68:     final tikbalang = unit('tikbalang', 'player_a', 'tikbalang', tikbalangHex);
+      69:     final lower = addLower(controller, owner: 'player_b', hex: lowerHex);
+      70:     controller.activeBeings.add(tikbalang);
+
+FILE: test\combat_m19_manananggal_lower_forced_movement_contract_test.dart
+LINE: 70
+      68:     final tikbalang = unit('tikbalang', 'player_a', 'tikbalang', tikbalangHex);
+      69:     final lower = addLower(controller, owner: 'player_b', hex: lowerHex);
+>>    70:     controller.activeBeings.add(tikbalang);
+      71:     controller.setBeingExactHex(tikbalang.instanceId, tikbalangHex);
+      72: 
+
+FILE: test\combat_m19_manananggal_lower_forced_movement_contract_test.dart
+LINE: 71
+      69:     final lower = addLower(controller, owner: 'player_b', hex: lowerHex);
+      70:     controller.activeBeings.add(tikbalang);
+>>    71:     controller.setBeingExactHex(tikbalang.instanceId, tikbalangHex);
+      72: 
+      73:     final destination = controller.sipaPushDestination(
+
+FILE: test\combat_m19_manananggal_lower_forced_movement_contract_test.dart
+LINE: 74
+      72: 
+      73:     final destination = controller.sipaPushDestination(
+>>    74:       attacker: tikbalang,
+      75:       target: lower,
+      76:     );
+
+FILE: test\combat_m19_manananggal_lower_forced_movement_contract_test.dart
+LINE: 78
+      76:     );
+      77:     expect(destination, isNotNull);
+>>    78:     expect(HexEngagementRules.distance(tikbalangHex, destination!), 2);
+      79:   });
+      80: 
+
+FILE: test\combat_m27_personalized_roster_integration_lock_test.dart
+LINE: 15
+      13:         ('aswang_balat_kayo', 'Balat-Kayo', 0, AttackRange.melee, AreaPattern.zone),
+      14:       ],
+>>    15:       'tikbalang': <(String, String, int, AttackRange, AreaPattern)>[
+      16:         ('tikbalang_wild_kick', 'Sipa', 28, AttackRange.melee, AreaPattern.single),
+      17:         ('tikbalang_lost_trail', 'Ikot-Ikot', 0, AttackRange.range1, AreaPattern.zone),
+
+FILE: test\combat_m27_personalized_roster_integration_lock_test.dart
+LINE: 16
+      14:       ],
+      15:       'tikbalang': <(String, String, int, AttackRange, AreaPattern)>[
+>>    16:         ('tikbalang_wild_kick', 'Sipa', 28, AttackRange.melee, AreaPattern.single),
+      17:         ('tikbalang_lost_trail', 'Ikot-Ikot', 0, AttackRange.range1, AreaPattern.zone),
+      18:       ],
+
+FILE: test\combat_m27_personalized_roster_integration_lock_test.dart
+LINE: 17
+      15:       'tikbalang': <(String, String, int, AttackRange, AreaPattern)>[
+      16:         ('tikbalang_wild_kick', 'Sipa', 28, AttackRange.melee, AreaPattern.single),
+>>    17:         ('tikbalang_lost_trail', 'Ikot-Ikot', 0, AttackRange.range1, AreaPattern.zone),
+      18:       ],
+      19:       'kapre': <(String, String, int, AttackRange, AreaPattern)>[
+
+FILE: test\combat_m27_personalized_roster_integration_lock_test.dart
+LINE: 63
+      61:     final match = DulaMatchController()..round = 4;
+      62:     match.luringSongLastUsedRoundByBeing['sirena'] = 4;
+>>    63:     match.ikotIkotLastUsedRoundByBeing['tikbalang'] = 4;
+      64:     match.pagaspasLastUsedRoundByBeing['manananggal'] = 4;
+      65:     match.punsoLastUsedRoundByBeing['duwende-punso'] = 4;
+
+FILE: test\combat_m27_personalized_roster_integration_lock_test.dart
+LINE: 71
+      69:     bool allBlocked() =>
+      70:         match.isLuringSongOnCooldown('sirena') &&
+>>    71:         match.isIkotIkotOnCooldown('tikbalang') &&
+      72:         match.isPagaspasOnCooldown('manananggal') &&
+      73:         match.isPunsoOnCooldown('duwende-punso') &&
+
+FILE: test\combat_m27_personalized_roster_integration_lock_test.dart
+LINE: 87
+      85:     final match = DulaMatchController();
+      86:     match.luringSongLastUsedRoundByBeing['sirena'] = 2;
+>>    87:     match.ikotIkotLastUsedRoundByBeing['tikbalang'] = 3;
+      88:     match.pagaspasLastUsedRoundByBeing['manananggal'] = 4;
+      89:     match.punsoLastUsedRoundByBeing['duwende-punso'] = 5;
+
+FILE: test\combat_m27_personalized_roster_integration_lock_test.dart
+LINE: 98
+      96:     );
+      97:     expect(restored.luringSongLastUsedRoundByBeing['sirena'], 2);
+>>    98:     expect(restored.ikotIkotLastUsedRoundByBeing['tikbalang'], 3);
+      99:     expect(restored.pagaspasLastUsedRoundByBeing['manananggal'], 4);
+     100:     expect(restored.punsoLastUsedRoundByBeing['duwende-punso'], 5);
+
+FILE: test\combat_m7_1_1_aswang_affinity_aura_repair_test.dart
+LINE: 12
+      10: 
+      11:     expect(source, contains("being.being.id!='aswang'"));
+>>    12:     expect(source, contains("being.being.id!='tikbalang'"));
+      13:     expect(source, contains('affinityActive;'));
+      14:     expect(
+
+FILE: test\combat_m7_aswang_amoy_dugo_test.dart
+LINE: 184
+     182: 
+     183:     expect(source, contains("b.being.id == 'aswang'"));
+>>   184:     expect(source, contains("b.being.id == 'tikbalang'"));
+     185:     expect(
+     186:       source,
+
+FILE: test\combat_m8_1_tikbalang_feedback_test.dart
+LINE: 21
+      19:       greaterThanOrEqualTo(2),
+      20:     );
+>>    21:     expect(source, contains("attack.id=='tikbalang_lost_trail'"));
+      22:     expect(source, contains('match.isIkotIkotOnCooldown'));
+      23:     expect(source, contains('match.hasPaikotIkot'));
+
+FILE: test\combat_m8_tikbalang_ikot_ikot_foundation_test.dart
+LINE: 17
+      15:       ruleset: DulaRuleset.allanDeployment,
+      16:       courtDefinition: BibayCourtManifest.byId(HexEngagementRules.courtId),
+>>    17:       beingTrayQuantities: const <String, int>{'tikbalang': 1, 'aswang': 2},
+      18:       trapTrayQuantities: const <String, int>{},
+      19:       powerTrayQuantities: const <String, int>{},
+
+FILE: test\combat_m8_tikbalang_ikot_ikot_foundation_test.dart
+LINE: 35
+      33: }
+      34: 
+>>    35: BeingAttack _ikotIkot() => combatProfileFor('tikbalang').attacks
+      36:     .firstWhere((attack) => attack.id == 'tikbalang_lost_trail');
+      37: 
+
+FILE: test\combat_m8_tikbalang_ikot_ikot_foundation_test.dart
+LINE: 36
+      34: 
+      35: BeingAttack _ikotIkot() => combatProfileFor('tikbalang').attacks
+>>    36:     .firstWhere((attack) => attack.id == 'tikbalang_lost_trail');
+      37: 
+      38: void main() {
+
+FILE: test\combat_m8_tikbalang_ikot_ikot_foundation_test.dart
+LINE: 40
+      38: void main() {
+      39:   test('COMBAT-M8 locks Sipa and Ikot-Ikot profile identity', () {
+>>    40:     final profile = combatProfileFor('tikbalang');
+      41:     final sipa = profile.attacks
+      42:         .firstWhere((attack) => attack.id == 'tikbalang_wild_kick');
+
+FILE: test\combat_m8_tikbalang_ikot_ikot_foundation_test.dart
+LINE: 42
+      40:     final profile = combatProfileFor('tikbalang');
+      41:     final sipa = profile.attacks
+>>    42:         .firstWhere((attack) => attack.id == 'tikbalang_wild_kick');
+      43:     final ikot = _ikotIkot();
+      44: 
+
+FILE: test\combat_m8_tikbalang_ikot_ikot_foundation_test.dart
+LINE: 59
+      57:     final center = HexEngagementRules.globalHexAt(1, 4);
+      58:     final allyHex = HexEngagementRules.globalHexAt(0, 4);
+>>    59:     final tikbalang = _unit('maya-tik', 'player_a', 'tikbalang', tikHex);
+      60:     final enemy = _unit('diego-aswang', 'player_b', 'aswang', center);
+      61:     final ally = _unit('maya-aswang', 'player_a', 'aswang', allyHex);
+
+FILE: test\combat_m8_tikbalang_ikot_ikot_foundation_test.dart
+LINE: 62
+      60:     final enemy = _unit('diego-aswang', 'player_b', 'aswang', center);
+      61:     final ally = _unit('maya-aswang', 'player_a', 'aswang', allyHex);
+>>    62:     match.activeBeings.addAll(<BattleBeingInstance>[tikbalang, enemy, ally]);
+      63:     match.setBeingExactHex(tikbalang.instanceId, tikHex);
+      64:     match.setBeingExactHex(enemy.instanceId, center);
+
+FILE: test\combat_m8_tikbalang_ikot_ikot_foundation_test.dart
+LINE: 63
+      61:     final ally = _unit('maya-aswang', 'player_a', 'aswang', allyHex);
+      62:     match.activeBeings.addAll(<BattleBeingInstance>[tikbalang, enemy, ally]);
+>>    63:     match.setBeingExactHex(tikbalang.instanceId, tikHex);
+      64:     match.setBeingExactHex(enemy.instanceId, center);
+      65:     match.setBeingExactHex(ally.instanceId, allyHex);
+
+FILE: test\combat_m8_tikbalang_ikot_ikot_foundation_test.dart
+LINE: 68
+      66:     final enemyHp = enemy.hp;
+      67: 
+>>    68:     match.selectBattleBeing(tikbalang);
+      69:     match.selectAttack(_ikotIkot());
+      70:     match.selectTargetHex(center);
+
+FILE: test\combat_m8_tikbalang_ikot_ikot_foundation_test.dart
+LINE: 78
+      76:     expect(match.activeBeings.firstWhere((b) => b.instanceId == enemy.instanceId).hp,
+      77:         enemyHp);
+>>    78:     expect(match.isIkotIkotOnCooldown(tikbalang.instanceId), isTrue);
+      79:   });
+      80: 
+
+FILE: test\combat_m9_tikbalang_sipa_ligaw_na_landas_test.dart
+LINE: 16
+      14:       ruleset: DulaRuleset.allanDeployment,
+      15:       courtDefinition: BibayCourtManifest.byId(HexEngagementRules.courtId),
+>>    16:       beingTrayQuantities: const <String, int>{'tikbalang': 1, 'aswang': 6},
+      17:       trapTrayQuantities: const <String, int>{},
+      18:       powerTrayQuantities: const <String, int>{},
+
+FILE: test\combat_m9_tikbalang_sipa_ligaw_na_landas_test.dart
+LINE: 40
+      38: }
+      39: 
+>>    40: BeingAttack _sipa() => combatProfileFor('tikbalang').attacks
+      41:     .firstWhere((attack) => attack.id == 'tikbalang_wild_kick');
+      42: 
+
+FILE: test\combat_m9_tikbalang_sipa_ligaw_na_landas_test.dart
+LINE: 41
+      39: 
+      40: BeingAttack _sipa() => combatProfileFor('tikbalang').attacks
+>>    41:     .firstWhere((attack) => attack.id == 'tikbalang_wild_kick');
+      42: 
+      43: ({
+
+FILE: test\combat_m9_tikbalang_sipa_ligaw_na_landas_test.dart
+LINE: 45
+      43: ({
+      44:   DulaMatchController match,
+>>    45:   BattleBeingInstance tikbalang,
+      46:   BattleBeingInstance target,
+      47:   int tikHex,
+
+FILE: test\combat_m9_tikbalang_sipa_ligaw_na_landas_test.dart
+LINE: 53
+      51:   final tikHex = HexEngagementRules.globalHexAt(1, 2); // Forest hex 13.
+      52:   final targetHex = HexEngagementRules.globalHexAt(1, 3);
+>>    53:   final tikbalang = _unit('maya-tik', 'player_a', 'tikbalang', tikHex);
+      54:   final target = _unit('diego-aswang', 'player_b', 'aswang', targetHex);
+      55:   match.activeBeings.addAll(<BattleBeingInstance>[tikbalang, target]);
+
+FILE: test\combat_m9_tikbalang_sipa_ligaw_na_landas_test.dart
+LINE: 55
+      53:   final tikbalang = _unit('maya-tik', 'player_a', 'tikbalang', tikHex);
+      54:   final target = _unit('diego-aswang', 'player_b', 'aswang', targetHex);
+>>    55:   match.activeBeings.addAll(<BattleBeingInstance>[tikbalang, target]);
+      56:   match.setBeingExactHex(tikbalang.instanceId, tikHex);
+      57:   match.setBeingExactHex(target.instanceId, targetHex);
+
+FILE: test\combat_m9_tikbalang_sipa_ligaw_na_landas_test.dart
+LINE: 56
+      54:   final target = _unit('diego-aswang', 'player_b', 'aswang', targetHex);
+      55:   match.activeBeings.addAll(<BattleBeingInstance>[tikbalang, target]);
+>>    56:   match.setBeingExactHex(tikbalang.instanceId, tikHex);
+      57:   match.setBeingExactHex(target.instanceId, targetHex);
+      58:   return (
+
+FILE: test\combat_m9_tikbalang_sipa_ligaw_na_landas_test.dart
+LINE: 60
+      58:   return (
+      59:     match: match,
+>>    60:     tikbalang: tikbalang,
+      61:     target: target,
+      62:     tikHex: tikHex,
+
+FILE: test\combat_m9_tikbalang_sipa_ligaw_na_landas_test.dart
+LINE: 69
+      67: M3ActionResult _attack(({
+      68:   DulaMatchController match,
+>>    69:   BattleBeingInstance tikbalang,
+      70:   BattleBeingInstance target,
+      71:   int tikHex,
+
+FILE: test\combat_m9_tikbalang_sipa_ligaw_na_landas_test.dart
+LINE: 74
+      72:   int targetHex,
+      73: }) state) {
+>>    74:   state.match.selectBattleBeing(state.tikbalang);
+      75:   state.match.selectAttack(_sipa());
+      76:   state.match.selectBattleBeing(state.target);
+
+FILE: test\combat_m9_tikbalang_sipa_ligaw_na_landas_test.dart
+LINE: 84
+      82:     final state = _fight();
+      83:     final destination = state.match.sipaPushDestination(
+>>    84:       attacker: state.tikbalang,
+      85:       target: state.target,
+      86:     );
+
+FILE: test\combat_m9_tikbalang_sipa_ligaw_na_landas_test.dart
+LINE: 106
+     104:     while (true) {
+     105:       final destination = state.match.sipaPushDestination(
+>>   106:         attacker: state.tikbalang,
+     107:         target: state.target,
+     108:       );
+
+FILE: test\combat_m9_tikbalang_sipa_ligaw_na_landas_test.dart
+LINE: 142
+     140:       ),
+     141:     );
+>>   142:     expect(state.match.isLigawNaLandasActive(state.tikbalang), isTrue);
+     143: 
+     144:     final result = _attack(state);
+
+FILE: test\combat_m9_tikbalang_sipa_ligaw_na_landas_test.dart
+LINE: 156
+     154:     expect(
+     155:       state.match.ligawNaLandasBonusFor(
+>>   156:         attacker: state.tikbalang,
+     157:         target: state.target,
+     158:         attack: _sipa(),
+
+FILE: test\combat_m9_tikbalang_sipa_ligaw_na_landas_test.dart
+LINE: 164
+     162: 
+     163:     final nonForestHex = HexEngagementRules.globalHexAt(1, 4);
+>>   164:     state.match.setBeingExactHex(state.tikbalang.instanceId, nonForestHex);
+     165:     state.match.personalizedCombatStatuses.add(
+     166:       const PersonalizedCombatStatus(
+
+FILE: test\combat_m9_tikbalang_sipa_ligaw_na_landas_test.dart
+LINE: 176
+     174:     expect(
+     175:       state.match.ligawNaLandasBonusFor(
+>>   176:         attacker: state.tikbalang,
+     177:         target: state.target,
+     178:         attack: _sipa(),
+
+FILE: test\dula_court_screen_test.dart
+LINE: 19
+      17:             'being:manananggal': 1,
+      18:             'being:sirena': 1,
+>>    19:             'being:tikbalang': 1,
+      20:             'trap:ipo_ipo': 2,
+      21:             'trap:snare_wire': 2,
+
+FILE: test\dula_engine_test.dart
+LINE: 119
+     117:     expect(combatProfileFor('kapre').move, 1);
+     118:     expect(combatProfileFor('aswang').move, 2);
+>>   119:     expect(combatProfileFor('tikbalang').move, 2);
+     120:     expect(combatProfileFor('manananggal').move, 3);
+     121:     expect(combatProfileFor('duwende').move, 1);
+
+FILE: test\dula_match_controller_test.dart
+LINE: 194
+     192:     final match = DulaMatchController();
+     193:     final duwende = prototypeBeings.firstWhere((b) => b.id == 'duwende');
+>>   194:     final tikbalang =
+     195:         prototypeBeings.firstWhere((b) => b.id == 'tikbalang');
+     196: 
+
+FILE: test\dula_match_controller_test.dart
+LINE: 195
+     193:     final duwende = prototypeBeings.firstWhere((b) => b.id == 'duwende');
+     194:     final tikbalang =
+>>   195:         prototypeBeings.firstWhere((b) => b.id == 'tikbalang');
+     196: 
+     197:     final duwendeProfile = combatProfileFor('duwende');
+
+FILE: test\dula_match_controller_test.dart
+LINE: 198
+     196: 
+     197:     final duwendeProfile = combatProfileFor('duwende');
+>>   198:     final tikProfile = combatProfileFor('tikbalang');
+     199: 
+     200:     match.activeBeings.addAll([
+
+FILE: test\dula_match_controller_test.dart
+LINE: 212
+     210:         instanceId: 'diego_tik',
+     211:         ownerId: 'player_b',
+>>   212:         being: tikbalang,
+     213:         zoneIndex: 3,
+     214:         hp: tikProfile.maxHp,
+
+FILE: test\dula_match_controller_test.dart
+LINE: 234
+     232:     final match = DulaMatchController();
+     233:     final duwende = prototypeBeings.firstWhere((b) => b.id == 'duwende');
+>>   234:     final tikbalang =
+     235:         prototypeBeings.firstWhere((b) => b.id == 'tikbalang');
+     236: 
+
+FILE: test\dula_match_controller_test.dart
+LINE: 235
+     233:     final duwende = prototypeBeings.firstWhere((b) => b.id == 'duwende');
+     234:     final tikbalang =
+>>   235:         prototypeBeings.firstWhere((b) => b.id == 'tikbalang');
+     236: 
+     237:     final duwendeProfile = combatProfileFor('duwende');
+
+FILE: test\dula_match_controller_test.dart
+LINE: 238
+     236: 
+     237:     final duwendeProfile = combatProfileFor('duwende');
+>>   238:     final tikProfile = combatProfileFor('tikbalang');
+     239: 
+     240:     match.activeBeings.addAll([
+
+FILE: test\dula_match_controller_test.dart
+LINE: 252
+     250:         instanceId: 'diego_tik_far',
+     251:         ownerId: 'player_b',
+>>   252:         being: tikbalang,
+     253:         zoneIndex: 4,
+     254:         hp: tikProfile.maxHp,
+
+FILE: test\dula_match_controller_test.dart
+LINE: 403
+     401:     final match = DulaMatchController();
+     402:     final duwende = prototypeBeings.firstWhere((b) => b.id == 'duwende');
+>>   403:     final tikbalang =
+     404:         prototypeBeings.firstWhere((b) => b.id == 'tikbalang');
+     405:     final dProfile = combatProfileFor('duwende');
+
+FILE: test\dula_match_controller_test.dart
+LINE: 404
+     402:     final duwende = prototypeBeings.firstWhere((b) => b.id == 'duwende');
+     403:     final tikbalang =
+>>   404:         prototypeBeings.firstWhere((b) => b.id == 'tikbalang');
+     405:     final dProfile = combatProfileFor('duwende');
+     406:     final tProfile = combatProfileFor('tikbalang');
+
+FILE: test\dula_match_controller_test.dart
+LINE: 406
+     404:         prototypeBeings.firstWhere((b) => b.id == 'tikbalang');
+     405:     final dProfile = combatProfileFor('duwende');
+>>   406:     final tProfile = combatProfileFor('tikbalang');
+     407: 
+     408:     match.activeBeings.addAll([
+
+FILE: test\dula_match_controller_test.dart
+LINE: 420
+     418:         instanceId: 'p2_guard_home_b',
+     419:         ownerId: 'player_b',
+>>   420:         being: tikbalang,
+     421:         zoneIndex: 4,
+     422:         hp: tProfile.maxHp,
+
+FILE: test\dula_match_controller_test.dart
+LINE: 474
+     472:     final match = DulaMatchController();
+     473:     final duwende = prototypeBeings.firstWhere((b) => b.id == 'duwende');
+>>   474:     final tikbalang =
+     475:         prototypeBeings.firstWhere((b) => b.id == 'tikbalang');
+     476:     final dProfile = combatProfileFor('duwende');
+
+FILE: test\dula_match_controller_test.dart
+LINE: 475
+     473:     final duwende = prototypeBeings.firstWhere((b) => b.id == 'duwende');
+     474:     final tikbalang =
+>>   475:         prototypeBeings.firstWhere((b) => b.id == 'tikbalang');
+     476:     final dProfile = combatProfileFor('duwende');
+     477:     final tProfile = combatProfileFor('tikbalang');
+
+FILE: test\dula_match_controller_test.dart
+LINE: 477
+     475:         prototypeBeings.firstWhere((b) => b.id == 'tikbalang');
+     476:     final dProfile = combatProfileFor('duwende');
+>>   477:     final tProfile = combatProfileFor('tikbalang');
+     478: 
+     479:     match.activeBeings.addAll([
+
+FILE: test\dula_match_controller_test.dart
+LINE: 491
+     489:         instanceId: 'p2_guard_home_b_dead',
+     490:         ownerId: 'player_b',
+>>   491:         being: tikbalang,
+     492:         zoneIndex: 4,
+     493:         hp: 0,
+
+FILE: test\local_dula_m2_3_combat_sync_test.dart
+LINE: 19
+      17:         'aswang': 2,
+      18:         'duwende': 2,
+>>    19:         'tikbalang': 1,
+      20:         'sirena': 1,
+      21:       },
+
+FILE: test\local_dula_m2_3_combat_sync_test.dart
+LINE: 32
+      30:         'being:aswang': 2,
+      31:         'being:duwende': 2,
+>>    32:         'being:tikbalang': 1,
+      33:         'being:sirena': 1,
+      34:       },
+
+FILE: test\local_dula_m2_3_combat_sync_test.dart
+LINE: 90
+      88:     match.playerBAllanEnergy = 5;
+      89:     _summon(match, 'aswang', 1);
+>>    90:     _summon(match, 'tikbalang', 2);
+      91:     expect(match.passAction().ok, isTrue);
+      92:     final attacker = match.activeBeings.firstWhere(
+
+=== STRING-LITERAL CANDIDATES NEAR TIKBALANG ===
+
+FILE: lib\data\prototype_beings.dart
+  'Tikbalang'
+
+FILE: lib\data\prototype_combat_profiles.dart
+  'tikbalang'
+  'tikbalang_lost_trail'
+  'tikbalang_wild_kick'
+
+FILE: lib\features\dula\ai\baguhan_dula_ai_controller.dart
+  'tikbalang'
+
+FILE: lib\features\dula\ai\dula_ai_action_executor.dart
+  'tikbalang_wild_kick'
+
+FILE: lib\features\dula\ai\dula_legal_action_enumerator.dart
+  'tikbalang_lost_trail'
+
+FILE: lib\features\dula\domain\dula_match_controller.dart
+  'tikbalang'
+  'tikbalang_lost_trail'
+  'tikbalang_wild_kick'
+
+FILE: lib\features\dula\presentation\b1_forest_terrain_prototype_screen.dart
+  'tikbalang'
+  'tikbalang_lost_trail'
+  'tikbalang_wild_kick'
+
+FILE: lib\features\dula\presentation\being_battle_art.dart
+  'tikbalang'
+  'tikbalang_move_pose'
+
+FILE: lib\features\dula\presentation\professional_being_animation_runtime.dart
+  'tikbalang'
+
+FILE: test\ai_m6_audio_diego_formation_test.dart
+  'tikbalang'
+
+FILE: test\ai_m7_1_order_energy_ipo_difficulty_test.dart
+  'tikbalang'
+
+FILE: test\ai_m7_2_ipo_timing_hud_test.dart
+  'tikbalang'
+
+FILE: test\ai_m9_long_match_soak_test.dart
+  'tikbalang'
+
+FILE: test\animation_m14_1_r12_tikbalang_frame_switching_test.dart
+  'R12 compatibility retains changing Tikbalang frame key'
+
+FILE: test\animation_m14_1_r1_tikbalang_legacy_motion_cleanup_test.dart
+  'tikbalangBaseProgress'
+  'tikbalangBaseState'
+
+FILE: test\animation_m14_1_r2a_r1_tikbalang_web_asset_manifest_test.dart
+  'R2A-R1 pubspec explicitly declares Tikbalang production atlas'
+  'R2A-R1 Tikbalang production atlas contains all 14 required PNGs'
+
+FILE: test\animation_m14_1_r2b_r3_tikbalang_initial_frame_lock_test.dart
+  'R2B-R3 Tikbalang owns image rendering for every state'
+  'tikbalangFallbackAsset'
+
+FILE: test\animation_m14_1_r4_tikbalang_routing_repair_test.dart
+  'R4 compatibility follows dedicated Tikbalang image routing'
+  'tikbalangFrameAsset'
+
+FILE: test\animation_m14_1_r5_tikbalang_canonical_fix_test.dart
+  'R5 compatibility keeps Tikbalang visible with production fallback'
+  'R5 compatibility uses frame-specific Tikbalang key'
+  'tikbalangFallbackAsset'
+
+FILE: test\animation_m14_1_r8_tikbalang_generated_pngs_test.dart
+  'R8 installs generated Tikbalang atlas frames for both directions'
+  'renderer still references Tikbalang production routing'
+  'tikbalangFrameAsset'
+  'tikbalangProductionFrameActive'
+
+FILE: test\animation_m14_1_tikbalang_idle_alert_move_test.dart
+  'renderer uses reconstructed dedicated Tikbalang routing'
+  'Tikbalang runtime resolves Idle Alert Move production poses'
+
+FILE: test\animation_m14_1_tikbalang_runtime_reconstruction_test.dart
+  'Tikbalang base motion does not leak into non-base states'
+  'TikbalangBaseAnimationState'
+
+FILE: test\animation_m1_professional_shared_runtime_foundation_test.dart
+  'tikbalang'
+
+FILE: test\b2_33_battle_tray_approved_coin_artwork_test.dart
+  'tikbalang'
+
+FILE: test\b2_37_1_real_coin_asset_presentation_fix_test.dart
+  'tikbalang'
+
+FILE: test\b2_37_2_real_asset_regression_alignment_test.dart
+  'tikbalang'
+
+FILE: test\b2_37_real_coin_assets_test.dart
+  'tikbalang'
+
+FILE: test\b2_38_unified_real_coin_artwork_test.dart
+  'tikbalang'
+
+FILE: test\b2_39_action_figure_summon_combat_presentation_test.dart
+  'tikbalang'
+
+FILE: test\b2_70_runtime_court_affinity_resolution_test.dart
+  'tikbalang'
+
+FILE: test\b2_78_extensible_multi_affinity_system_test.dart
+  'tikbalang'
+
+FILE: test\combat_m19_manananggal_lower_forced_movement_contract_test.dart
+  'tikbalang'
+
+FILE: test\combat_m27_personalized_roster_integration_lock_test.dart
+  'tikbalang'
+  'tikbalang_lost_trail'
+  'tikbalang_wild_kick'
+
+FILE: test\combat_m7_1_1_aswang_affinity_aura_repair_test.dart
+  'tikbalang'
+
+FILE: test\combat_m7_aswang_amoy_dugo_test.dart
+  'tikbalang'
+
+FILE: test\combat_m8_1_tikbalang_feedback_test.dart
+  'tikbalang_lost_trail'
+
+FILE: test\combat_m8_tikbalang_ikot_ikot_foundation_test.dart
+  'tikbalang'
+  'tikbalang_lost_trail'
+  'tikbalang_wild_kick'
+
+FILE: test\combat_m9_tikbalang_sipa_ligaw_na_landas_test.dart
+  'tikbalang'
+  'tikbalang_wild_kick'
+
+FILE: test\dula_engine_test.dart
+  'tikbalang'
+
+FILE: test\dula_match_controller_test.dart
+  'tikbalang'
+
+FILE: test\local_dula_m2_3_combat_sync_test.dart
+  'tikbalang'
+
+=== AUDIT SUMMARY ===
+Tikbalang-related contextual hits: 337
+
+NEXT STEP
+Use this report to map the correct gameplay attack ID to TikbalangAnimationState.attack1.
+Do not change combat rules during animation integration.

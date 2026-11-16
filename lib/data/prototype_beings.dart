@@ -1,0 +1,71 @@
+import '../core/enums/being_role.dart';
+import '../core/enums/biome_type.dart';
+import '../core/models/being.dart';
+
+const prototypeBeings = <Being>[
+  Being(
+    id: 'aswang',
+    name: 'Aswang',
+    originalLocation: 'Visayas',
+    role: BeingRole.predator,
+    primaryBiome: BiomeType.village,
+    chargeCost: 2,
+    traits: ['Predator', 'Shapeshifter'],
+  ),
+  Being(
+    id: 'tiyanak',
+    name: 'Tiyanak',
+    originalLocation: 'Philippines',
+    role: BeingRole.control,
+    primaryBiome: BiomeType.village,
+    chargeCost: 2,
+    traits: ['Infant Spirit', 'Disruptor', 'Village Affinity'],
+  ),
+  Being(
+    id: 'tikbalang',
+    name: 'Tikbalang',
+    originalLocation: 'Luzon',
+    role: BeingRole.control,
+    primaryBiome: BiomeType.forest,
+    chargeCost: 2,
+    traits: ['Trickster', 'Forest Dweller'],
+  ),
+  Being(
+    id: 'kapre',
+    name: 'Kapre',
+    originalLocation: 'Luzon',
+    role: BeingRole.tank,
+    primaryBiome: BiomeType.forest,
+    chargeCost: 2,
+    traits: ['Giant', 'Forest Dweller'],
+  ),
+  Being(
+    id: 'manananggal',
+    name: 'Manananggal',
+    originalLocation: 'Visayas',
+    role: BeingRole.nightPredator,
+    primaryBiome: BiomeType.village,
+    chargeCost: 3,
+    traits: ['Flying', 'Night Hunter', 'Aswang'],
+  ),
+  Being(
+    id: 'duwende',
+    name: 'Duwende',
+    originalLocation: 'Widespread',
+    role: BeingRole.support,
+    primaryBiome: BiomeType.forest,
+    affinityBiomes: {BiomeType.village,BiomeType.forest},
+    chargeCost: 1,
+    traits: ['Little Folk', 'Earth Affinity'],
+  ),
+  Being(
+    id: 'sirena',
+    name: 'Sirena',
+    originalLocation: 'Widespread',
+    role: BeingRole.aquaticControl,
+    primaryBiome: BiomeType.water,
+    affinityBiomes: {BiomeType.coast,BiomeType.water},
+    chargeCost: 2,
+    traits: ['Aquatic', 'Lurer'],
+  ),
+];

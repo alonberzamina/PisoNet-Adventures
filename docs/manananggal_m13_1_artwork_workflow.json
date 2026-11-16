@@ -1,0 +1,92 @@
+{
+  "milestone": "ANIMATION-M13.1",
+  "title": "Manananggal Sirena-Style Artwork Workflow Lock",
+  "supersedes_for_new_artwork": "ANIMATION-M12.2 source_policy",
+  "reference_workflow": "Sirena directional pose artwork workflow",
+  "current_live_atlas": "assets/beings/manananggal_production_atlas",
+  "current_live_atlas_status": "legacy_live_until_replacement_pose_art_is_completed_and_certified",
+  "replacement_atlas": "assets/beings/manananggal_pose_atlas_v2",
+  "replacement_atlas_status": "authoring_required",
+  "artwork_policy": {
+    "canonical_character_design_is_visual_reference": true,
+    "each_pose_is_a_complete_standalone_png": true,
+    "each_pose_is_individually_authored": true,
+    "single_master_sheet_crop_workflow_allowed": false,
+    "cut_and_splice_body_parts_allowed": false,
+    "cropped_limb_repositioning_allowed": false,
+    "puppet_warp_from_canonical_png_allowed": false,
+    "runtime_horizontal_mirroring_allowed": false,
+    "redesign_character_identity_allowed": false,
+    "procedural_transform_is_secondary_motion_only": true,
+    "skill_vfx_must_enhance_not_replace_body_action": true,
+    "court_scale_readability_required": true
+  },
+  "direction_policy": {
+    "maya_owned": "right",
+    "diego_owned": "left",
+    "both_directions_require_authored_artwork": true
+  },
+  "upper_pose_targets": [
+    "idle_1",
+    "idle_2",
+    "idle_3",
+    "alert",
+    "move_1",
+    "move_2",
+    "move_3",
+    "dagit_1",
+    "dagit_2",
+    "dagit_3",
+    "hagupit_1",
+    "hagupit_2",
+    "hagupit_3",
+    "pagaspas_1",
+    "pagaspas_2",
+    "pagaspas_3",
+    "hit_1",
+    "hit_2",
+    "summon",
+    "defeat",
+    "victory"
+  ],
+  "lower_pose_targets": [
+    "idle_1",
+    "idle_2",
+    "idle_3",
+    "alert",
+    "hit_1",
+    "hit_2",
+    "summon",
+    "defeat",
+    "victory"
+  ],
+  "forbidden_lower_pose_targets": [
+    "move_1",
+    "move_2",
+    "move_3",
+    "dagit_1",
+    "dagit_2",
+    "dagit_3",
+    "hagupit_1",
+    "hagupit_2",
+    "hagupit_3",
+    "pagaspas_1",
+    "pagaspas_2",
+    "pagaspas_3"
+  ],
+  "visual_intent": {
+    "move": "clearly readable upstroke, glide, and downstroke",
+    "dagit": "anticipation, aerial claw strike, follow-through/recovery",
+    "hagupit": "body recoil, maximum lash extension, retraction/recovery",
+    "pagaspas": "wing-load anticipation, forceful downstroke, rebound",
+    "hit": "artwork-driven loss of balance, not only whole-sprite shake",
+    "defeat": "loss of controlled flight for upper body and dedicated anchored lower-body defeat pose"
+  },
+  "acceptance_gate": {
+    "do_not_switch_live_renderer_until_all_required_pose_art_exists": true,
+    "do_not_accept_duplicate_or_near_duplicate_semantic_poses": true,
+    "major_skills_must_remain_recognizable_with_vfx_hidden": true,
+    "validate_at_actual_court_scale": true,
+    "preserve_gameplay_rules_and_balance": true
+  }
+}

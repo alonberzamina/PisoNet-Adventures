@@ -1,0 +1,4 @@
+enum DulaPriority {
+  homeFirstAttackSecond,
+  attackFirstHomeSecond,
+}

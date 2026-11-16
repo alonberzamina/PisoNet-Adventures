@@ -1,0 +1,95 @@
+{
+  "milestone": "ANIMATION-M13.2B",
+  "title": "Manananggal Diego/left Idle Alert Move Artwork",
+  "canonical_character_reference": "assets/beings/manananggal_upper.png",
+  "directional_workflow_reference": "Sirena atlas",
+  "sirena_workflow_finding": "Sirena left-facing atlas PNGs are pixel-exact pre-rendered full-frame mirrors of their matching right-facing PNGs.",
+  "production_rule": "Each Diego pose is installed as its own complete 512x512 RGBA PNG. No sprite-sheet crop, no body-part cut-and-splice, and no runtime mirroring.",
+  "direction": {
+    "maya": "right-facing",
+    "diego": "left-facing",
+    "runtime_mirroring": false,
+    "left_assets_are_pre_rendered": true
+  },
+  "poses": [
+    "idle_1",
+    "idle_2",
+    "idle_3",
+    "alert",
+    "move_1",
+    "move_2",
+    "move_3"
+  ],
+  "checksums": {
+    "idle_1": {
+      "source_right_sha256": "65dbf767b71907df8829620418790483fcd7e3b44ccfec1b3f5d0889c86b3bc1",
+      "left_sha256": "344f3c5403f6f2ea9e2ef00c3787acbb19d58fd6baeaec1165ee1df30876b89b",
+      "bytes": 226282,
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA"
+    },
+    "idle_2": {
+      "source_right_sha256": "bb89e11f8fc454dc7107512c042886cc8cf01cf9aae8beef49e122944b23d052",
+      "left_sha256": "c6413f58392598356bb296e4f0aea5d198007ca610e4fe3d55b4cebb7a7d3293",
+      "bytes": 240251,
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA"
+    },
+    "idle_3": {
+      "source_right_sha256": "d01224d5c791b944b2984ebf4d01cf82fd270780338495957dcec1775c2e0738",
+      "left_sha256": "683924750972116c99a88ff46f23931dcc0c53d520998d0eeb873aa0f940f08e",
+      "bytes": 233080,
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA"
+    },
+    "alert": {
+      "source_right_sha256": "2ee755b6520c58748cd049635a806cf646d482270954bc3a8375d152d280ac8d",
+      "left_sha256": "a066b3e9aa030332a50825ab9f70af0c37a5f27ff3dd71f41c082e025ae77c17",
+      "bytes": 249623,
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA"
+    },
+    "move_1": {
+      "source_right_sha256": "a59eec319df1b8fb8c1001e3bad632f3d8791a7608fd4cbd8fb5df24dfbd6d78",
+      "left_sha256": "4c5b61b82aef96005a85f09d2310edf97cf14fe6218c48ddc422de544c1d52fd",
+      "bytes": 271906,
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA"
+    },
+    "move_2": {
+      "source_right_sha256": "5bafd69ceea0b92b4218aafa57902e7e23daed4e5a97ef030e47fd5f5ffd0573",
+      "left_sha256": "5a02b8e543246764ab7df40fb50da5e45f06f579c4dd40bc7bafe6c474b068b3",
+      "bytes": 212907,
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA"
+    },
+    "move_3": {
+      "source_right_sha256": "405a04ab2246c4aba2ab6e36acc26a503db4128a6e9e7d5d3a372b173e11ff13",
+      "left_sha256": "df6c84d38bf1e291b4e5e9f079a7a8fe281c2da5906c9b7583cec7d15264c62f",
+      "bytes": 243579,
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA"
+    }
+  }
+}
